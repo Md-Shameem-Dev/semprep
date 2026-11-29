@@ -1,6 +1,6 @@
-// Short-Range Wireless Communication (21ECO101T): Part B / Part C questions from the only two end-semester
-// papers on THE HELPER (Jul 2025, Nov 2025), read by hand. The file labelled "PYQ May 2025" there is a
-// Composite Materials paper and is not used. Entry: [number, marks, [topic numbers], condensed text].
+// Short-Range Wireless Communication (21ECO101T): Part B / Part C questions from the three current-format
+// end-semester papers (Nov 2024 from the student's Drive folder; Jul 2025 and Nov 2025 from THE HELPER), read by hand.
+// Not used: THE HELPER "PYQ May 2025" (a Composite Materials paper) and the Nov 2022 18ECO101T paper (old format). Entry: [number, marks, [topic numbers], condensed text].
 export const TOPICS = [
   ["S1", "Bluetooth: piconet, modes of operation", 1],
   ["S2", "IEEE 802.11 Wi-Fi architecture and features", 1],
@@ -18,12 +18,31 @@ export const TOPICS = [
   ["S14", "Optical and fibre communication systems", 5],
   ["S15", "UROOF channel and noise", 5],
   ["S16", "MB-OFDM UWB radio over fibre", 5],
-  ["S17", "VCSEL lasers", 5]
+  ["S17", "VCSEL lasers", 5],
+  ["S18", "Spread spectrum: DSSS and FHSS", 2],
+  ["S19", "OFDM and MSK systems", 4],
+  ["S20", "Visible light communication (VLC)", 5],
+  ["S21", "Repeaters", 3],
+  ["S22", "Short-range radio: characteristics and growth of wireless", 1]
 ];
 
 const PATTERN = "Part A 20×1 MCQ (OMR); Part B 5×8 either/or, one per unit (Q21–Q25); Part C 1×15 choose one of Q26/Q27; 75 marks, 3 hours";
 
 export const PAPERS = [
+  ["PYQ Nov 2024", [
+    ["21a", 8, [22], "Factors behind widespread wireless use; characteristics of short-range radio"],
+    ["21b", 8, [3], "Distinguishing features of IEEE 802.15.4 Zigbee and its architecture"],
+    ["22a", 8, [4], "Types of antennas used for short-range wireless communication"],
+    ["22b", 8, [8], "Short note on RFID"],
+    ["23a", 8, [9], "RF amplifier and impedance matching with the RF transmitter block diagram"],
+    ["23b", 8, [21], "Working of repeaters"],
+    ["24a", 8, [19], "Architecture of an MSK-based system in a LOS channel"],
+    ["24b", 8, [19], "OFDM: transmitter and receiver with neat diagram"],
+    ["25a", 8, [15], "Mixed wireless-wired UROOF channel: combining wireless and fibre"],
+    ["25b", 8, [20], "VLC link components: transmitter, channel, receiver, modulation"],
+    ["26", 15, [1], "Bluetooth architecture, transceiver and operation modes"],
+    ["27", 15, [18], "DSSS and FHSS in detail"]
+  ]],
   ["PYQ Jul 2025", [
     ["21a", 8, [1], "Modes of operation of Bluetooth"],
     ["21b", 8, [2], "Architecture and features of the IEEE 802.11 standard with diagrams"],

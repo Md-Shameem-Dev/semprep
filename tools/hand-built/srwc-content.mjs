@@ -1,73 +1,81 @@
 // Short-Range Wireless Communication guide content. topicIds refer to the counted table (T1…T17)
-// printed by build-guide.mjs. Only two end-semester papers exist, so counts are out of 2; the
+// printed by build-guide.mjs. Three current-format end-semester papers are used, so counts are out of 3; the
 // CLA-1 and CLA-2 class tests (Ramapuram, 2026) are used as extra hints and named where used.
 export const raw = {
-  summary: "Built from the only two end-semester papers on THE HELPER (Jul 2025 and Nov 2025), plus the CLA-1 and CLA-2 class tests as hints. With two papers, '2/2' means a topic was in both. Nine topics were asked in both papers: Bluetooth, Wi-Fi, Zigbee, line coding, RF transmitters, RF receivers, TRF/superheterodyne receivers, millimetre wave / 60 GHz and MB-OFDM radio over fibre.",
+  summary: "Built from the three current-format end-semester papers (Nov 2024, Jul 2025, Nov 2025), with the CLA-1 and CLA-2 class tests as hints. Bluetooth, Zigbee and RF transmitters were in all three papers; receivers, millimetre wave, Wi-Fi, line coding, antennas, RFID, UROOF and MB-OFDM radio over fibre were in two. The old-format Nov 2022 paper and a mislabelled file on THE HELPER are not used.",
   examPattern: {
     totalMarks: 75,
     parts: [
-      { part: "Part A", marks: "20 × 1 = 20", text: "20 MCQs on the OMR sheet in the first 40 minutes: Bluetooth/Wi-Fi/Zigbee facts, antenna terms (directivity, isotropic, aperture), receiver facts (IF stage, local oscillator), 60 GHz and UWB numbers, and optical terms (VCSEL, WDM). MAGNET and the superheterodyne IF stage came up in both the Nov 2025 paper and CLA-2." },
-      { part: "Part B", marks: "5 × 8 = 40", text: "Q21–Q25, each with an either/or choice, one question per unit: Q21 Bluetooth/Wi-Fi/Zigbee, Q22 antennas, coding, QAM or RFID, Q23 RF transmitters and receivers (Nov 2025) or millimetre wave (Jul 2025), Q24 WPAN / millimetre wave / optical, Q25 radio over fibre or RF transmitter/receiver." },
-      { part: "Part C", marks: "1 × 15 = 15", text: "Answer one of Q26 / Q27. Receivers appeared in both papers (direct-conversion receiver in Nov 2025, TRF and superheterodyne in Jul 2025). The other choice was line-coding waveforms (Nov 2025) or antennas / Zigbee / VCSEL (Jul 2025)." }
+      { part: "Part A", marks: "20 × 1 = 20", text: "20 MCQs on the OMR sheet in the first 40 minutes: Bluetooth/Wi-Fi/Zigbee facts, antenna terms (directivity, isotropic, aperture), receiver facts (IF stage, local oscillator), 60 GHz and UWB numbers, and optical terms (VCSEL, WDM). The superheterodyne (IF stage, RF amplifier, image rejection), Wi-Fi bands and VLC came up in more than one paper or class test." },
+      { part: "Part B", marks: "5 × 8 = 40", text: "Q21–Q25, each with an either/or choice. Q21 was Bluetooth/Wi-Fi/Zigbee in all three papers; Q22 antennas, coding, QAM or RFID; Q23 RF transmitters, receivers or repeaters; Q24 millimetre wave, WPAN, OFDM/MSK or optical; Q25 UROOF, VLC or radio over fibre." },
+      { part: "Part C", marks: "1 × 15 = 15", text: "Answer one of Q26 / Q27. Choices so far: Bluetooth architecture and modes or DSSS/FHSS (Nov 2024); antennas or Zigbee, and TRF/superheterodyne or VCSEL (Jul 2025); line-coding waveforms or a direct-conversion receiver (Nov 2025)." }
     ]
   },
   callouts: [
-    { title: "Receivers are the safest Part C", text: "Both papers had a receiver question in Part C (direct conversion in Nov 2025; TRF and superheterodyne in Jul 2025), and CLA-2 asked about the superheterodyne and TRF/ASH receivers too. Learn the block diagrams and the working of TRF, superheterodyne and direct-conversion receivers." },
-    { title: "Nine topics were asked twice", text: "Bluetooth, Wi-Fi (802.11), Zigbee, line coding, RF transmitters, RF/digital receivers, TRF/superheterodyne receivers, millimetre wave / 60 GHz and MB-OFDM UWB over fibre were in both papers. With only two papers, treat every other topic as possible too." }
+    { title: "Three topics were in every paper", text: "Bluetooth (piconet, modes, architecture), Zigbee (802.15.4 features, architecture, vs Wi-Fi) and RF transmitters (sources, RF amplifier, impedance matching) were asked in all three papers. Bluetooth was a full Part C in Nov 2024." },
+    { title: "Prepare two Part C answers", text: "Part C has offered Bluetooth or spread spectrum (Nov 2024) and receivers in both 2025 papers, plus antennas, Zigbee, VCSEL or line coding. Have a receiver answer (superheterodyne / TRF / direct conversion) and a Bluetooth or DSSS/FHSS answer ready." }
   ],
   top: [
-    { question: "TRF, superheterodyne and direct-conversion receivers — block diagram, working, output equations", unit: 3, marks: "15", importance: 5, topicIds: ["T8"] },
-    { question: "Bluetooth — piconet with master–slave roles and time slots; modes of operation (active, sniff, hold, park)", unit: 1, marks: "8", importance: 5, topicIds: ["T2"] },
-    { question: "Line / baseband coding — unipolar NRZ, NRZ-L, NRZ-I, Manchester, polar RZ, biphase mark, 2B1Q waveforms", unit: 2, marks: "8–15", importance: 5, topicIds: ["T5"] },
-    { question: "Millimetre wave and the 60 GHz band — characteristics, applications, advantages and challenges", unit: 4, marks: "8", importance: 5, topicIds: ["T1"] },
-    { question: "IEEE 802.11 Wi-Fi — architecture (BSS, ESS), features; Wi-Fi vs Zigbee comparison", unit: 1, marks: "8", importance: 5, topicIds: ["T3"] },
-    { question: "Zigbee for sensor networks — architecture, topologies (star, tree, mesh), device types, applications", unit: 1, marks: "8–15", importance: 4, topicIds: ["T4"] },
-    { question: "RF transmitter operation and its components; types of RF sources", unit: 3, marks: "8", importance: 4, topicIds: ["T6"] },
-    { question: "Need for RF receivers; digital receivers with block diagram", unit: 3, marks: "8", importance: 4, topicIds: ["T7"] },
-    { question: "MB-OFDM UWB radio-over-fibre system (and over multimode fibre)", unit: 5, marks: "8", importance: 4, topicIds: ["T9"] },
-    { question: "Antenna parameters — impedance, bandwidth, antenna factor, directivity and gain", unit: 2, marks: "8", importance: 3, topicIds: ["T11"] },
-    { question: "Dipole, monopole, loop and helical antennas for short-range devices", unit: 2, marks: "15", importance: 3, topicIds: ["T10"] },
-    { question: "QAM definition and transmitter block diagram", unit: 2, marks: "8", importance: 3, topicIds: ["T12"] },
-    { question: "RFID transceiver working", unit: 2, marks: "8", importance: 3, topicIds: ["T13"] },
-    { question: "WPAN characteristics (and IEEE 802.15.3c usage models from CLA-2)", unit: 4, marks: "8", importance: 3, topicIds: ["T14"] },
-    { question: "UROOF channel and its noise factors", unit: 5, marks: "8", importance: 3, topicIds: ["T16"] },
-    { question: "Optical communication system — categories, applications, advantages of fibre", unit: 5, marks: "8", importance: 3, topicIds: ["T15"] },
-    { question: "VCSEL — construction and working", unit: 5, marks: "15", importance: 3, topicIds: ["T17"] }
+    { question: "TRF, superheterodyne and direct-conversion receivers — block diagram, working, output equations", unit: 3, marks: "15", importance: 5, topicIds: ["T10"] },
+    { question: "Bluetooth — piconet with master–slave roles and time slots; modes of operation (active, sniff, hold, park)", unit: 1, marks: "8", importance: 5, topicIds: ["T1"] },
+    { question: "Line / baseband coding — unipolar NRZ, NRZ-L, NRZ-I, Manchester, polar RZ, biphase mark, 2B1Q waveforms", unit: 2, marks: "8–15", importance: 5, topicIds: ["T7"] },
+    { question: "Millimetre wave and the 60 GHz band — characteristics, applications, advantages and challenges", unit: 4, marks: "8", importance: 5, topicIds: ["T4"] },
+    { question: "IEEE 802.11 Wi-Fi — architecture (BSS, ESS), features; Wi-Fi vs Zigbee comparison", unit: 1, marks: "8", importance: 5, topicIds: ["T5"] },
+    { question: "Zigbee for sensor networks — architecture, topologies (star, tree, mesh), device types, applications", unit: 1, marks: "8–15", importance: 4, topicIds: ["T2"] },
+    { question: "RF transmitter operation and its components; types of RF sources", unit: 3, marks: "8", importance: 4, topicIds: ["T3"] },
+    { question: "Need for RF receivers; digital receivers with block diagram", unit: 3, marks: "8", importance: 4, topicIds: ["T9"] },
+    { question: "MB-OFDM UWB radio-over-fibre system (and over multimode fibre)", unit: 5, marks: "8", importance: 4, topicIds: ["T12"] },
+    { question: "Antenna parameters — impedance, bandwidth, antenna factor, directivity and gain", unit: 2, marks: "8", importance: 3, topicIds: ["T15"] },
+    { question: "Dipole, monopole, loop and helical antennas for short-range devices", unit: 2, marks: "15", importance: 3, topicIds: ["T6"] },
+    { question: "QAM definition and transmitter block diagram", unit: 2, marks: "8", importance: 3, topicIds: ["T16"] },
+    { question: "RFID transceiver working", unit: 2, marks: "8", importance: 3, topicIds: ["T8"] },
+    { question: "WPAN characteristics (and IEEE 802.15.3c usage models from CLA-2)", unit: 4, marks: "8", importance: 3, topicIds: ["T19"] },
+    { question: "UROOF channel and its noise factors", unit: 5, marks: "8", importance: 3, topicIds: ["T11"] },
+    { question: "Optical communication system — categories, applications, advantages of fibre", unit: 5, marks: "8", importance: 3, topicIds: ["T20"] },
+    { question: "VCSEL — construction and working", unit: 5, marks: "15", importance: 3, topicIds: ["T21"] },
+    { question: "DSSS and FHSS spread spectrum in detail", unit: 2, marks: "15", importance: 4, topicIds: ["T17"] },
+    { question: "OFDM transmitter and receiver; MSK-based system in a LOS channel", unit: 4, marks: "8", importance: 3, topicIds: ["T13"] },
+    { question: "Visible light communication link: transmitter, channel, receiver, modulation", unit: 5, marks: "8", importance: 3, topicIds: ["T22"] },
+    { question: "Repeaters and their working", unit: 3, marks: "8", importance: 2, topicIds: ["T18"] },
+    { question: "Factors behind the growth of wireless; characteristics of short-range radio", unit: 1, marks: "8", importance: 2, topicIds: ["T14"] }
   ],
   units: [
     { n: 1, title: "Short-Range Wireless Standards", weight: "Very High", topics: [
-      { topic: "Bluetooth: IEEE 802.15.1, 2.4 GHz ISM, FHSS (1600 hops/s, 79 channels), piconet = 1 master + up to 7 active slaves, scatternet; 625 µs time slots (master transmits in even slots); SCO links for voice, ACL for data; modes active, sniff, hold, park (park saves most power)", tag: "2/2" },
-      { topic: "IEEE 802.11 Wi-Fi: BSS (one access point), ESS (several BSS), ad hoc IBSS; CSMA/CA; 2.4 and 5 GHz; architecture = station, AP, distribution system", tag: "2/2" },
-      { topic: "Zigbee: IEEE 802.15.4 PHY/MAC, 2.4 GHz / 915 / 868 MHz, up to 250 kbps, very low power; coordinator (only one), router, end device; star, tree, mesh topologies; sensor networks, home automation", tag: "2/2" },
-      { topic: "Wi-Fi vs Zigbee: Wi-Fi high data rate (Mbps–Gbps), high power, ~100 m; Zigbee low rate (250 kbps), very low power, 10–100 m, mesh", tag: "Nov 2025" }
+      { topic: "Bluetooth: IEEE 802.15.1, 2.4 GHz ISM, FHSS (1600 hops/s, 79 channels), piconet = 1 master + up to 7 active slaves, scatternet; 625 µs time slots (master transmits in even slots); SCO links for voice, ACL for data; modes active, sniff, hold, park (park saves most power); transceiver: RF, baseband, link manager", tag: "3/3" },
+      { topic: "IEEE 802.11 Wi-Fi: BSS (one access point), ESS (several BSS), ad hoc IBSS; CSMA/CA; 2.4 and 5 GHz; architecture = station, AP, distribution system", tag: "2/3" },
+      { topic: "Zigbee: IEEE 802.15.4 PHY/MAC, 2.4 GHz / 915 / 868 MHz, up to 250 kbps, very low power; coordinator (only one), router, end device; star, tree, mesh topologies; sensor networks, home automation", tag: "3/3" },
+      { topic: "Wi-Fi vs Zigbee: Wi-Fi high data rate (Mbps–Gbps), high power, ~100 m; Zigbee low rate (250 kbps), very low power, 10–100 m, mesh", tag: "Nov 2025" },
+      { topic: "Short-range radio: low power, small size, low cost, unlicensed ISM bands; growth driven by cheap chips, mobility and standards", tag: "1/3" }
     ]},
     { n: 2, title: "Antennas, Modulation and Coding", weight: "High", topics: [
-      { topic: "Line coding: unipolar NRZ, NRZ-L (level), NRZ-I (invert on 1), polar RZ (0 = negative pulse for half the bit), Manchester (mid-bit transition), differential Manchester (combines RZ and NRZ-I), biphase mark, 2B1Q (2 bits → 4 levels)", tag: "2/2" },
-      { topic: "Antenna parameters: directivity = max radiation intensity / average; gain = efficiency × directivity; aperture efficiency = effective / physical area; directivity ∝ effective aperture (D = 4πAe/λ²); input impedance, bandwidth, antenna factor", tag: "Jul 2025" },
-      { topic: "Antenna types: dipole (73 Ω, folded dipole 292 Ω), monopole (half of a dipole over ground), loop, helical, microstrip patch; isotropic = equal radiation in all directions", tag: "Jul 2025" },
-      { topic: "QAM: amplitude + phase; I and Q branches, mixers with cos and sin carriers, summed output; 16-QAM = 4 bits/symbol", tag: "Nov 2025" },
-      { topic: "RFID: reader (transceiver) + tag; passive tags powered by the reader field; inductive and backscatter coupling", tag: "Nov 2025" },
-      { topic: "Spread spectrum: interference rejection, multiple access, low probability of intercept; processing gain; fast hopping changes frequency several times per bit", tag: "MCQ" }
+      { topic: "Line coding: unipolar NRZ, NRZ-L (level), NRZ-I (invert on 1), polar RZ (0 = negative pulse for half the bit), Manchester (mid-bit transition), differential Manchester (combines RZ and NRZ-I), biphase mark, 2B1Q (2 bits → 4 levels)", tag: "2/3" },
+      { topic: "Antenna parameters: directivity = max radiation intensity / average; gain = efficiency × directivity; aperture efficiency = effective / physical area; directivity ∝ effective aperture (D = 4πAe/λ²); input impedance, bandwidth, antenna factor", tag: "1/3" },
+      { topic: "Antenna types: dipole (73 Ω, folded dipole 292 Ω), monopole (half of a dipole over ground), loop, helical, microstrip patch; isotropic = equal radiation in all directions; parabolic for high-gain satellite links", tag: "2/3" },
+      { topic: "QAM: amplitude + phase; I and Q branches, mixers with cos and sin carriers, summed output; 16-QAM = 4 bits/symbol", tag: "1/3" },
+      { topic: "RFID: reader (transceiver) + tag; passive tags powered by the reader field; inductive and backscatter coupling", tag: "2/3" },
+      { topic: "Spread spectrum: interference rejection, multiple access, low probability of intercept; processing gain; fast hopping changes frequency several times per bit; DSSS spreads with a chip code, FHSS hops the carrier frequency", tag: "1/3" }
     ]},
     { n: 3, title: "RF Transmitters and Receivers", weight: "Very High", topics: [
-      { topic: "Superheterodyne: RF amplifier → mixer + local oscillator → IF amplifier → detector → audio; selectivity comes from the IF stage; LO shifts the carrier to IF; RF stage improves image rejection", tag: "2/2" },
-      { topic: "TRF receiver: tuned RF stages then detector; simple, low current (a few mA) but poor selectivity at high frequency and hard to tune; ASH receiver fixes this", tag: "2/2" },
-      { topic: "Direct-conversion (zero-IF) receiver: LO at the carrier frequency, I/Q mixers give baseband directly; issues: DC offset, LO leakage, flicker noise", tag: "Nov 2025" },
-      { topic: "RF transmitter: oscillator (generates the carrier), modulator, power amplifier, filter, antenna; RF sources: LC, crystal, SAW resonator (surface acoustic wave), PLL synthesiser", tag: "2/2" },
-      { topic: "Digital and software-defined receivers: ADC close to the antenna, DSP does filtering and demodulation", tag: "2/2" }
+      { topic: "Superheterodyne: RF amplifier → mixer + local oscillator → IF amplifier → detector → audio; selectivity comes from the IF stage; LO shifts the carrier to IF; RF stage improves image rejection", tag: "2/3" },
+      { topic: "TRF receiver: tuned RF stages then detector; simple, low current (a few mA) but poor selectivity at high frequency and hard to tune; ASH receiver fixes this", tag: "2/3" },
+      { topic: "Direct-conversion (zero-IF) receiver: LO at the carrier frequency, I/Q mixers give baseband directly; issues: DC offset, LO leakage, flicker noise", tag: "1/3" },
+      { topic: "RF transmitter: oscillator (generates the carrier), modulator, power amplifier, filter, antenna; RF sources: LC, crystal, SAW resonator (surface acoustic wave), PLL synthesiser; RF amplifier and impedance matching", tag: "3/3" },
+      { topic: "Digital and software-defined receivers: ADC close to the antenna, DSP does filtering and demodulation", tag: "2/3" },
+      { topic: "Repeaters: receive, amplify or regenerate, and retransmit to extend range", tag: "1/3" }
     ]},
     { n: 4, title: "Millimetre-Wave and WPAN", weight: "High", topics: [
-      { topic: "Millimetre wave: 30–300 GHz, wavelength 10 mm to 1 mm; huge bandwidth, small antennas; challenges: path loss, oxygen absorption around 60 GHz, blockage, short range", tag: "2/2" },
-      { topic: "60 GHz band: unlicensed around 57–66 GHz; ISM band 61–61.5 GHz; used for WPAN (IEEE 802.15.3c), wireless HD video, kiosks", tag: "2/2" },
-      { topic: "WPAN characteristics: short range (~10 m), low power, ad hoc; standards IrDA, Bluetooth, IEEE 802.15; MAGNET = My personal Adaptive Global NET", tag: "Nov 2025" },
+      { topic: "Millimetre wave: 30–300 GHz, wavelength 10 mm to 1 mm; huge bandwidth, small antennas; challenges: path loss, oxygen absorption around 60 GHz, blockage, short range", tag: "2/3" },
+      { topic: "60 GHz band: unlicensed around 57–66 GHz; ISM band 61–61.5 GHz; used for WPAN (IEEE 802.15.3c), wireless HD video, kiosks", tag: "Jul 2025" },
+      { topic: "WPAN characteristics: short range (~10 m), low power, ad hoc; standards IrDA, Bluetooth, IEEE 802.15; MAGNET = My personal Adaptive Global NET", tag: "1/3" },
+      { topic: "OFDM: many orthogonal subcarriers, IFFT at the transmitter, FFT at the receiver, cyclic prefix against multipath; MSK = continuous-phase FSK (h = 0.5) used on LOS links", tag: "1/3" },
       { topic: "UWB: 3.1–10.6 GHz, very low power spectral density so it coexists with other systems; MB-OFDM splits the band into 528 MHz sub-bands", tag: "MCQ" }
     ]},
     { n: 5, title: "Optical Wireless and Radio over Fibre", weight: "High", topics: [
-      { topic: "MB-OFDM UWB radio over fibre: UWB signal modulates a laser, carried over fibre, photodiode recovers it at the remote antenna", tag: "2/2" },
-      { topic: "UROOF (UWB radio over optical fibre): mixed wireless–fibre channel; noise from the laser (RIN), photodiode shot noise, thermal noise, fibre dispersion", tag: "Nov 2025" },
-      { topic: "Optical systems: categories = point-to-point links, distributed networks, LANs; WDM increases capacity; receiver = photodiode, amplifier, signal-processing / decision circuit", tag: "Jul 2025" },
-      { topic: "VCSEL: light emitted perpendicular to the wafer surface; DBR mirrors above and below the active region; low threshold, circular beam, cheap testing on wafer", tag: "Jul 2025" },
-      { topic: "Visible light communication: LED transmitter, photodiode receiver, optical concentrator increases the effective receiving area (CLA-2)", tag: "CLA" }
+      { topic: "MB-OFDM UWB radio over fibre: UWB signal modulates a laser, carried over fibre, photodiode recovers it at the remote antenna", tag: "2/3" },
+      { topic: "UROOF (UWB radio over optical fibre): mixed wireless–fibre channel; noise from the laser (RIN), photodiode shot noise, thermal noise, fibre dispersion", tag: "2/3" },
+      { topic: "Optical systems: categories = point-to-point links, distributed networks, LANs; WDM increases capacity; receiver = photodiode, amplifier, signal-processing / decision circuit", tag: "1/3" },
+      { topic: "VCSEL: light emitted perpendicular to the wafer surface; DBR mirrors above and below the active region; low threshold, circular beam, cheap testing on wafer", tag: "1/3" },
+      { topic: "Visible light communication: LED transmitter, photodiode receiver, LED intensity modulation (OOK, PPM, OFDM), optical concentrator increases the receiving area; limitation: light does not pass through objects", tag: "1/3" }
     ]}
   ],
   shortAnswer: {
@@ -75,29 +83,34 @@ export const raw = {
     strategy: "Part B is Q21–Q25, one question per unit with an either/or choice. All are theory with block diagrams, so learn one diagram-based answer per unit.",
     groups: [
       { label: "Q21", unit: 1, items: [
-        "Bluetooth piconet: master–slave roles and time slots (Nov 2025); modes of operation of Bluetooth (Jul 2025)",
+        "Bluetooth piconet: master–slave roles and time slots (Nov 2025); modes of operation of Bluetooth (Jul 2025); architecture, transceiver and modes as Part C (Nov 2024)",
         "Architecture and features of IEEE 802.11 with diagrams (Jul 2025)",
-        "Compare Wi-Fi and Zigbee: data rate, power, range, applications (Nov 2025)"
+        "Compare Wi-Fi and Zigbee (Nov 2025); IEEE 802.15.4 Zigbee features and architecture (Nov 2024)",
+        "Factors behind widespread wireless use and characteristics of short-range radio (Nov 2024)"
       ]},
       { label: "Q22", unit: 2, items: [
         "Antenna parameters: impedance, bandwidth, antenna factor, directivity and gain (Jul 2025)",
         "Baseband coding: NRZ, Manchester, biphase mark, PWM (Jul 2025)",
         "QAM definition and transmitter block diagram (Nov 2025)",
-        "RFID transceiver working (Nov 2025)"
+        "RFID transceiver working (Nov 2025); short note on RFID (Nov 2024)",
+        "Types of antennas for short-range communication (Nov 2024)"
       ]},
       { label: "Q23 / Q25", unit: 3, items: [
-        "Types of RF sources with diagrams (Nov 2025); RF transmitter operation and components (Jul 2025)",
+        "Types of RF sources with diagrams (Nov 2025); RF transmitter operation and components (Jul 2025); RF amplifier and impedance matching (Nov 2024)",
+        "Working of repeaters (Nov 2024)",
         "Need for RF receivers (Nov 2025); digital receivers with block diagram (Jul 2025)",
         "Superheterodyne receiver with block diagram; software radio receivers (CLA-2)"
       ]},
       { label: "Q24", unit: 4, items: [
         "Millimetre wave: advantages and challenges (Nov 2025); applications and services (Jul 2025)",
         "60 GHz band characteristics and applications (Jul 2025)",
-        "Characteristics of WPAN (Nov 2025); IEEE 802.15.3c usage models (CLA-2)"
+        "Characteristics of WPAN (Nov 2025); IEEE 802.15.3c usage models (CLA-2)",
+        "OFDM transmitter and receiver; MSK-based system in a LOS channel (Nov 2024)"
       ]},
       { label: "Q24 / Q25", unit: 5, items: [
         "MB-OFDM UWB radio over fibre (Nov 2025); MB-OFDM over multimode fibre (Jul 2025)",
-        "Noise factors in UROOF (Nov 2025); UROOF channel combining wireless and fibre (CLA-2)",
+        "Noise factors in UROOF (Nov 2025); mixed wireless-wired UROOF channel (Nov 2024, CLA-2)",
+        "VLC link: transmitter, channel, receiver and modulation (Nov 2024)",
         "Optical communication system: categories, applications, fibre advantages (Jul 2025)"
       ]}
     ],
@@ -105,9 +118,11 @@ export const raw = {
   },
   longAnswer: {
     title: "Most Repeated 15-Mark Questions (Part C)",
-    note: "Answer one of Q26 / Q27. A receiver question was offered in both papers, so make that your prepared answer.",
+    note: "Answer one of Q26 / Q27. Prepare a receiver answer and a Bluetooth answer: between them they covered a choice in every paper.",
     items: [
       { question: "Receivers: direct-conversion receiver with output equations, or TRF and superheterodyne receivers with diagrams", level: "Hot", note: "Nov 2025 Q27, Jul 2025 Q27(a); CLA-2 Part C (TRF/ASH)" },
+      { question: "Bluetooth architecture, transceiver and operation modes", level: "Hot", note: "Nov 2024 Q26; Bluetooth in Part B of both 2025 papers" },
+      { question: "DSSS and FHSS in detail", level: "High", note: "Nov 2024 Q27" },
       { question: "Line-coding waveforms for a bit sequence: unipolar NRZ, NRZ-L, NRZ-I, Manchester, polar RZ, 2B1Q", level: "High", note: "Nov 2025 Q26 (sequence 01001110); baseband coding also in Jul 2025 Q22(b)" },
       { question: "Dipole, monopole, loop and helical antennas for short-range devices", level: "Likely", note: "Jul 2025 Q26(a)" },
       { question: "Zigbee for sensor networks: architecture, topologies, transmissions, applications", level: "Likely", note: "Jul 2025 Q26(b)" },
@@ -116,19 +131,19 @@ export const raw = {
     ]
   },
   predictions: [
-    { topic: "Receivers: superheterodyne, TRF, direct conversion", unit: 3, type: "8–15", probability: 90, reason: "In both papers' Part C and in CLA-2" },
-    { topic: "Bluetooth piconet and modes", unit: 1, type: "8", probability: 85, reason: "Both papers" },
-    { topic: "Millimetre wave / 60 GHz", unit: 4, type: "8", probability: 85, reason: "Both papers and CLA-2" },
-    { topic: "Line coding waveforms", unit: 2, type: "8–15", probability: 80, reason: "Both papers" },
-    { topic: "IEEE 802.11 / Wi-Fi vs Zigbee", unit: 1, type: "8", probability: 80, reason: "Both papers" },
-    { topic: "MB-OFDM UWB radio over fibre", unit: 5, type: "8", probability: 75, reason: "Both papers" },
-    { topic: "RF transmitter and RF sources", unit: 3, type: "8", probability: 70, reason: "Both papers" },
-    { topic: "UROOF channel and noise", unit: 5, type: "8", probability: 60, reason: "Nov 2025 and CLA-2" },
-    { topic: "WPAN characteristics / 802.15.3c", unit: 4, type: "8", probability: 60, reason: "Nov 2025 and CLA-2" },
-    { topic: "Antenna parameters and types", unit: 2, type: "8–15", probability: 55, reason: "Jul 2025 Part B and Part C" },
-    { topic: "Zigbee sensor-network architecture", unit: 1, type: "8–15", probability: 55, reason: "Jul 2025 Part C; compared with Wi-Fi in Nov 2025" },
-    { topic: "QAM transmitter and RFID", unit: 2, type: "8", probability: 45, reason: "Nov 2025" },
-    { topic: "VCSEL and optical systems", unit: 5, type: "8–15", probability: 45, reason: "Jul 2025" }
+    { topic: "Bluetooth piconet, modes and architecture", unit: 1, type: "8–15", probability: 90, reason: "All 3 papers; Part C in Nov 2024" },
+    { topic: "Receivers: superheterodyne, TRF, direct conversion", unit: 3, type: "8–15", probability: 85, reason: "Part C in both 2025 papers and CLA-2" },
+    { topic: "Zigbee / Wi-Fi vs Zigbee", unit: 1, type: "8–15", probability: 85, reason: "All 3 papers" },
+    { topic: "RF transmitter, RF sources, RF amplifier", unit: 3, type: "8", probability: 80, reason: "All 3 papers" },
+    { topic: "Millimetre wave / 60 GHz", unit: 4, type: "8", probability: 75, reason: "Both 2025 papers and CLA-2" },
+    { topic: "Line coding waveforms", unit: 2, type: "8–15", probability: 70, reason: "Both 2025 papers" },
+    { topic: "UROOF channel and noise", unit: 5, type: "8", probability: 70, reason: "Nov 2024, Nov 2025 and CLA-2" },
+    { topic: "MB-OFDM UWB radio over fibre", unit: 5, type: "8", probability: 65, reason: "Both 2025 papers" },
+    { topic: "RFID", unit: 2, type: "8", probability: 60, reason: "Nov 2024 and Nov 2025" },
+    { topic: "Antenna types and parameters", unit: 2, type: "8–15", probability: 60, reason: "Nov 2024 and Jul 2025" },
+    { topic: "Spread spectrum: DSSS and FHSS", unit: 2, type: "15", probability: 50, reason: "Part C in Nov 2024; MCQs in every paper" },
+    { topic: "VLC link and OFDM/MSK", unit: 4, type: "8", probability: 45, reason: "Nov 2024 and CLA-2" },
+    { topic: "WPAN characteristics, QAM, VCSEL", unit: 4, type: "8", probability: 40, reason: "One paper each" }
   ],
   formulas: [
     { title: "Bluetooth, Wi-Fi, Zigbee", lines: [
@@ -208,8 +223,8 @@ export const raw = {
     ]
   },
   tips: [
-    { title: "Only two papers exist", text: "THE HELPER has two real end-semester papers (Jul and Nov 2025); its 'May 2025' file is a Composite Materials paper. Counts are out of 2, so cover every unit rather than betting on one topic." },
-    { title: "Prepare one receiver answer fully", text: "A receiver question was in Part C of both papers. Learn the superheterodyne, TRF and direct-conversion block diagrams; one of them can fill a 15-mark answer." },
+    { title: "Three papers, so cover every unit", text: "Only three current-format papers exist (Nov 2024, Jul 2025, Nov 2025). Topics seen in one paper can easily return, so skim every unit after the 3/3 and 2/3 topics." },
+    { title: "Prepare two Part C answers", text: "Learn the superheterodyne, TRF and direct-conversion receivers (Part C in both 2025 papers) and Bluetooth architecture with modes (Part C in Nov 2024). DSSS vs FHSS is a good third." },
     { title: "Draw, then explain", text: "Almost every question is descriptive. A labelled block diagram (piconet, 802.11 architecture, receiver chain, radio-over-fibre link) earns a large share of the marks." },
     { title: "Line coding is free marks", text: "Practise drawing all waveforms for one 8-bit sequence (01001110 was asked). Mark bit boundaries first, then draw each scheme under the same timeline." },
     { title: "Use the class tests", text: "CLA-1 and CLA-2 repeat the end-semester style: MAGNET, IF-stage selectivity, folded-dipole 292 Ω, FHSS for Bluetooth. Do their MCQs in the quiz as well." },
