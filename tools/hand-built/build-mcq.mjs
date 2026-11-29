@@ -127,11 +127,11 @@ function load(subj) {
   const out = [];
   for (const f of files) {
     const d = JSON.parse(readFileSync(new URL("mcq/" + f, HERE), "utf8"));
-    const s = SHORT[d.paper];
+    const s = SHORT[d.paper] || (d.qb ? "QB" + d.unit : undefined);
     for (const [n, q, o, a] of d.q) {
       const id = `${s}#${n}`;
       let opts = OPTION_FIX[`${subj}|${id}`] || o.split("|");
-      out.push({ paper: d.paper, s, n, id, q, opts, a, low: (d.low || []).includes(n) || (subj === "dm" && DM_LOW.includes(id)) });
+      out.push({ paper: d.paper, s, n, id, q, opts, a, low: (d.low || []).includes(n) || (subj === "dm" && DM_LOW.includes(id)), qb: d.qb ? 1 : 0, unitForced: d.unit || 0, note: (d.notes || {})[String(n)] || "" });
     }
   }
   return out;
@@ -140,17 +140,18 @@ function load(subj) {
 function build(subj, guideFile, guideId, extraFilter) {
   const all = load(subj).filter((x) => !(SKIP[subj] || []).includes(x.id) && (!extraFilter || extraFilter(x)));
   const problems = [];
-  for (const x of all) if (x.opts.length !== 4 || !"ABCD".includes(x.a)) problems.push(`${x.id}: ${x.opts.length} options, answer ${x.a}`);
+  for (const x of all) if ((x.qb ? x.opts.length < 2 || x.opts.length > 4 : x.opts.length !== 4) || !"ABCD".slice(0, x.opts.length).includes(x.a)) problems.push(`${x.id}: ${x.opts.length} options, answer ${x.a}`);
   const famOf = new Map();
   const fams = FAMILIES[subj];
   for (const [fid, , members] of fams) for (const m of members) { if (famOf.has(m) && famOf.get(m) !== fid) problems.push(`${m} is in ${famOf.get(m)} and ${fid}`); famOf.set(m, fid); }
   const papers = [...new Set(all.map((x) => x.paper))];
   // order papers oldest -> newest
   const order = ["CLA-1 (2026)", "CLA-2 (2026)", "Nov 2023", "Jan 2024", "May 2024", "Jul 2024", "Nov 2024", "May 2025", "Jul 2025", "Jul 2025 (Paper - 2)", "Nov 2025", "May 2026"];
-  papers.sort((a, b) => order.indexOf(a) - order.indexOf(b));
-  const paperLabel = (p) => (/^CLA/.test(p) ? p : "PYQ " + p);
-  const unitOf = (x) => UNIT_RULES[subj].find(([, re]) => re.test(x.q))[0];
-  const questions = all.map((x) => ({ p: papers.indexOf(x.paper), n: x.n, q: x.q, o: x.opts, a: "ABCD".indexOf(x.a), unit: unitOf(x), ...(x.low ? { low: 1 } : {}), ...(famOf.has(x.id) ? { fam: famOf.get(x.id) } : {}) }));
+  const rank = (p) => (/^Question bank/.test(p) ? -10 + +p.slice(-1) : order.indexOf(p)); // banks first, so "last 2 papers" stays the newest exams
+  papers.sort((a, b) => rank(a) - rank(b));
+  const paperLabel = (p) => (/^(CLA|Question bank)/.test(p) ? p : "PYQ " + p);
+  const unitOf = (x) => x.unitForced || UNIT_RULES[subj].find(([, re]) => re.test(x.q))[0];
+  const questions = all.map((x) => ({ p: papers.indexOf(x.paper), n: x.n, q: x.q, o: x.opts, a: "ABCD".indexOf(x.a), unit: unitOf(x), ...(x.low ? { low: 1 } : {}), ...(x.qb ? { qb: 1 } : {}), ...(x.note ? { note: x.note } : {}), ...(famOf.has(x.id) ? { fam: famOf.get(x.id) } : {}) }));
   questions.sort((x, y) => y.p - x.p || x.n - y.n); // newest paper first
   const families = fams.map(([id, title, members, tip]) => {
     const ms = all.filter((x) => members.includes(x.id));
@@ -158,7 +159,9 @@ function build(subj, guideFile, guideId, extraFilter) {
     return { id, title, papers: ps.map(paperLabel), count: ps.length, questions: ms.length, tip, unit: ms.length ? unitOf(ms[0]) : 0 };
   }).filter((f) => f.count > 0).sort((a, b) => b.count - a.count || b.questions - a.questions);
   const unassigned = questions.filter((q) => !q.fam).length;
-  const mcq = { papers: papers.map(paperLabel), units: UNIT_NAMES[subj], questions, families, note: "Part A is 20 one-mark MCQs. The papers print no answer key: every answer here was worked out by hand, and the ones marked “check” are less certain." };
+  const hasQB = all.some((x) => x.qb);
+  const nExam = papers.filter((p) => !/^Question bank/.test(p)).length;
+  const mcq = { papers: papers.map(paperLabel), nExam, units: UNIT_NAMES[subj], questions, families, note: hasQB ? "Part A is 20 one-mark MCQs. Question-bank answers come from your department's question banks (a few corrected, with a note). Past-paper answers were worked out by hand; the ones marked “check” are less certain." : "Part A is 20 one-mark MCQs. The papers print no answer key: every answer here was worked out by hand, and the ones marked “check” are less certain." };
 
   // write into the guide file
   const path = new URL(guideFile, GUIDES);
@@ -169,7 +172,7 @@ function build(subj, guideFile, guideId, extraFilter) {
   g.mcq = mcq;
   const head = src.split("\n").filter((l) => l.startsWith("//")).join("\n");
   writeFileSync(path, `${head}\nwindow.SEMPREP = window.SEMPREP || { guides: {} };\nwindow.SEMPREP.guides[${JSON.stringify(guideId)}] = ${JSON.stringify(g, null, 2)};\n`);
-  console.log(`${subj}: ${questions.length} questions from ${papers.length} papers, ${families.length} families, ${unassigned} not in a family, ${questions.filter((q) => q.low).length} marked check`);
+  console.log(`${subj}: ${questions.length} questions from ${papers.length} papers, ${families.length} families, ${unassigned} not in a family, ${questions.filter((q) => q.low).length} marked check, ${questions.filter((q) => q.qb).length} from question banks`);
   console.log(families.slice(0, 12).map((f) => `  ${f.count}/${papers.length} ${f.title}`).join("\n"));
   const byUnit = [1, 2, 3, 4, 5].map((u) => `${u}:${questions.filter((q) => q.unit === u).length}`).join("  ");
   console.log("  per unit " + byUnit);

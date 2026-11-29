@@ -3312,6 +3312,7 @@ window.SEMPREP.guides["gen-21csc301t"] = {
       "PYQ Nov 2025",
       "PYQ May 2026"
     ],
+    "nExam": 9,
     "units": [
       "Finite automata and regex",
       "Grammars",

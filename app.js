@@ -859,10 +859,11 @@
   /* Part A: MCQ sheet + quiz (guides that carry a `mcq` bank) */
   const mcqShort = (l) => String(l).replace(/^PYQ /, "");
   function mcqBody(m) {
-    const N = m.papers.length;
+    const N = m.nExam || m.papers.length;
+    const hasQB = m.questions.some((q) => q.qb);
     const rep = m.families.filter((f) => f.count >= 2).length;
     return `
-      <p class="hint">Part A is 20 one-mark MCQs. ${m.questions.length} questions from ${N} papers are listed below, grouped into the topics that keep coming back. ${esc(m.note || "")}</p>
+      <p class="hint">Part A is 20 one-mark MCQs. ${m.questions.length} questions from ${N} papers${hasQB ? " and your unit question banks" : ""} are listed below, grouped into the topics that keep coming back. ${esc(m.note || "")}</p>
       <h3 class="mcq-h">Last-minute MCQ sheet <span class="hint">— ${rep} repeating topics, most frequent first</span></h3>
       <div class="grid-2">${m.families.map((f) => `
         <div class="card mcq-fam" data-search>
@@ -873,6 +874,7 @@
       <h3 class="mcq-h" style="margin-top:22px">Practice quiz</h3>
       <div class="mcq-bar">
         <label>Show <select id="mcqMode" aria-label="Which questions">
+          ${hasQB ? `<option value="qb10">Question bank: first 10 of each unit</option><option value="qb">Question bank: all ${m.questions.filter((q) => q.qb).length}</option>` : ""}
           <option value="recent">Last 2 papers (most likely to repeat)</option>
           <option value="rep">Topics asked in 4+ papers</option>
           <option value="all">All ${m.questions.length} questions</option></select></label>
@@ -887,13 +889,13 @@
     const $mode = app.querySelector("#mcqMode"), $unit = app.querySelector("#mcqUnit"), $rev = app.querySelector("#mcqReveal");
     const $list = app.querySelector("#mcqList"), $score = app.querySelector("#mcqScore");
     const famCount = new Map(m.families.map((f) => [f.id, f.count]));
-    const N = m.papers.length;
+    const N = m.papers.length, NX = m.nExam || N;
     let shown = [], done = new Map(); // question index -> chosen option
     const L = "ABCD";
     const cardHtml = (q, i) => {
       const f = m.families.find((x) => x.id === q.fam);
       return `<div class="mcq-q" data-i="${i}" data-search>
-        <div class="mcq-meta"><span class="pill">${esc(mcqShort(m.papers[q.p]))} · Q${q.n}</span><span class="pill">${esc(m.units[q.unit - 1] || "")}</span>${f ? `<span class="pill ${f.count / N >= 0.6 ? "hot" : "accent"}">${esc(f.title)} · ${f.count}/${N}</span>` : ""}${q.low ? `<span class="pill" title="Answer worked out by hand and less certain: check it in your notes">check answer</span>` : ""}</div>
+        <div class="mcq-meta"><span class="pill${q.qb ? " accent" : ""}">${esc(q.qb ? `Unit ${q.unit} bank` : mcqShort(m.papers[q.p]))} · Q${q.n}</span><span class="pill">${esc(m.units[q.unit - 1] || "")}</span>${f ? `<span class="pill ${f.count / NX >= 0.6 ? "hot" : "accent"}">${esc(f.title)} · ${f.count}/${NX}</span>` : ""}${q.low ? `<span class="pill" title="Answer worked out by hand and less certain: check it in your notes">check answer</span>` : ""}</div>
         <div class="mcq-stem">${esc(q.q)}</div>
         <div class="mcq-opts">${q.o.map((o, k) => `<button type="button" class="mcq-opt" data-k="${k}"><b>${L[k]}</b><span>${esc(o)}</span></button>`).join("")}</div>
         <div class="mcq-res" hidden></div>
@@ -907,12 +909,13 @@
       });
       const $r = card.querySelector(".mcq-res");
       $r.hidden = chosen == null && !reveal;
-      $r.textContent = chosen == null && !reveal ? "" : `${chosen != null ? (chosen === q.a ? "Correct. " : "Not quite. ") : ""}Answer: ${L[q.a]} — ${q.o[q.a]}${q.low ? " (less certain, verify)" : ""}`;
+      $r.textContent = chosen == null && !reveal ? "" : `${chosen != null ? (chosen === q.a ? "Correct. " : "Not quite. ") : ""}Answer: ${L[q.a]} — ${q.o[q.a]}${q.low ? " (less certain, verify)" : ""}${q.note ? " · " + q.note : ""}`;
     };
     const draw = () => {
       const mode = $mode.value, unit = +$unit.value;
       shown = m.questions.map((q, i) => ({ q, i })).filter(({ q }) => (!unit || q.unit === unit) &&
-        (mode === "all" || (mode === "recent" && q.p >= N - 2) || (mode === "rep" && q.fam && famCount.get(q.fam) >= 4)));
+        (mode === "all" || (mode === "recent" && !q.qb && q.p >= N - 2) || (mode === "rep" && q.fam && famCount.get(q.fam) >= 4) || (mode === "qb" && q.qb) || (mode === "qb10" && q.qb && q.n <= 10)));
+      if (mode === "qb" || mode === "qb10") shown.sort((a, b) => a.q.unit - b.q.unit || a.q.n - b.q.n);
       // newest paper first, then by question number (already sorted); questions of one family are kept together in "rep"
       if ($mode.value === "rep") shown.sort((a, b) => famCount.get(b.q.fam) - famCount.get(a.q.fam) || String(a.q.fam).localeCompare(String(b.q.fam)) || b.q.p - a.q.p || a.q.n - b.q.n);
       done = new Map();

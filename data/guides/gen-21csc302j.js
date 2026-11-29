@@ -2627,6 +2627,7 @@ window.SEMPREP.guides["gen-21csc302j"] = {
       "PYQ Nov 2025",
       "PYQ May 2026"
     ],
+    "nExam": 8,
     "units": [
       "Introduction to networks",
       "Addressing",

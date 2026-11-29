@@ -2580,6 +2580,7 @@ window.SEMPREP.guides["gen-discrete-mathematics"] = {
       "PYQ Nov 2025",
       "PYQ May 2026"
     ],
+    "nExam": 8,
     "units": [
       "Sets, relations, functions",
       "Counting and number theory",
