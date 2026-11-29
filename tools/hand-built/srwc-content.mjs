@@ -153,7 +153,7 @@ export const raw = {
       "Polar RZ: 1 = +V for half the bit, 0 = −V for half the bit, then 0",
       "Manchester: transition in the middle of every bit (IEEE: 0 = high→low, 1 = low→high)",
       "Differential Manchester: always a mid-bit transition; extra transition at start for 0",
-      "2B1Q: 00 → −3, 01 → −1, 10 → +3, 11 → +1 (first bit sign, second magnitude)"
+      "2B1Q (ANSI table): 00 → −3, 01 → −1, 10 → +3, 11 → +1. Forouzan uses a table that depends on the previous level; follow the one in your class notes"
     ]},
     { title: "Receivers", lines: [
       "Superheterodyne: f_IF = |f_LO − f_RF|;  image frequency f_image = f_RF ± 2 f_IF",
