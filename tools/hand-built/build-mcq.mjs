@@ -7,7 +7,7 @@ import vm from "node:vm";
 
 const HERE = new URL(".", import.meta.url);
 const GUIDES = new URL("../../data/guides/", import.meta.url);
-const SHORT = { "Jan 2024": "Ja24", "May 2024": "M24", "Jul 2024": "J24", "Nov 2024": "N24", "May 2025": "M25", "Jul 2025": "J25", "Jul 2025 (Paper - 2)": "J25b", "Nov 2025": "N25", "May 2026": "M26", "Nov 2023": "N23" };
+const SHORT = { "CLA-1 (2026)": "C1", "CLA-2 (2026)": "C2", "Jan 2024": "Ja24", "May 2024": "M24", "Jul 2024": "J24", "Nov 2024": "N24", "May 2025": "M25", "Jul 2025": "J25", "Jul 2025 (Paper - 2)": "J25b", "Nov 2025": "N25", "May 2026": "M26", "Nov 2023": "N23" };
 
 // ---- families: [id, title, papers-agnostic member list, key facts] --------------------------------
 const FAMILIES = {
@@ -58,6 +58,19 @@ const FAMILIES = {
     ["K17", "Topologies and switching", ["J24#2", "Ja24#2", "J25#2", "J25#3", "J25b#4", "M24#2", "N24#2"], "Token → ring topology. Central device → star. Circuit switching uses TDM and is always available end to end. Monitor and computer use simplex."],
     ["K18", "IPv6", ["M26#12", "N25#12", "J25#10", "J25b#12"], "128-bit addresses; ::1 loopback; supports unicast, multicast and anycast; 2001:db8::1 and 2001:db8:0:0:0:0:0:1 are both valid."]
   ],
+  srwc: [
+    ["W1", "Wi-Fi and WLAN", ["N25#2", "J25#1", "J25#2", "J25#4", "C1#1", "C1#5"], "WLAN = IEEE 802.11; BSS = Basic Service Set; Wi-Fi works at 2.4 and 5 GHz; access method CSMA/CA."],
+    ["W2", "Bluetooth", ["N25#3", "C1#2", "C1#4"], "Bluetooth uses FHSS; SCO links carry real-time voice; park mode is not directly addressable and saves the most power."],
+    ["W3", "Zigbee and WPAN standards", ["N25#1", "J25#3", "C2#6"], "Zigbee is a Personal Area Network task group (802.15.4) with only 1 coordinator; WPAN standards: IrDA, Bluetooth, IEEE 802.15."],
+    ["W4", "Directivity and antenna terms", ["N25#5", "N25#8", "J25#5", "J25#6", "J25#7", "J25#8", "C1#8"], "Directivity = radiation intensity in a direction ÷ average intensity; directivity ∝ effective aperture; aperture efficiency = effective ÷ physical area; isotropic radiates equally; patch → microstrip; folded dipole 292 Ω."],
+    ["W5", "Superheterodyne and receivers", ["N25#9", "N25#12", "J25#9", "J25#10", "J25#11", "J25#12", "C2#1", "C2#2", "C2#3"], "Selectivity comes from the IF stage; the LO shifts the carrier to IF; the RF amplifier improves image rejection; demodulation recovers the information; TRF receivers draw only a few mA; too low an IF makes selectivity too sharp."],
+    ["W6", "Transmitter and RF sources", ["N25#10", "N25#11", "C2#4"], "The oscillator generates the carrier; the transmitter produces radio waves to carry data; SAW = surface acoustic wave."],
+    ["W7", "MAGNET", ["N25#14", "C2#7"], "MAGNET = My personal Adaptive Global NET."],
+    ["W8", "Millimetre wave and 60 GHz", ["N25#13", "N25#16", "J25#13", "J25#14", "C2#5"], "mm wave = 30–300 GHz, wavelength 10 mm to 1 mm; 60 GHz is absorbed by oxygen; ISM at 60 GHz = 61–61.5 GHz."],
+    ["W9", "UWB and spread spectrum", ["N25#4", "N25#6", "J25#18", "C1#7", "C1#9"], "UWB = 3.1–10.6 GHz with very low power spectral density; spread spectrum resists multipath fading and interference; fast hopping changes frequency within a bit; performance measure = processing gain."],
+    ["W10", "Line coding", ["N25#7", "C1#6"], "Polar RZ: 0 = negative pulse for half the bit; differential Manchester combines NRZ-I and RZ ideas."],
+    ["W11", "Optical and VCSEL", ["N25#17", "N25#18", "N25#19", "N25#20", "J25#17", "J25#19", "J25#20", "C2#8", "C2#10"], "VCSEL emits perpendicular to the surface; WDM increases capacity; fibre system categories are point-to-point, distributed and LAN; edge-coupled photodiode: light and carriers move perpendicular; optical concentrator enlarges the receiving area."]
+  ],
   fla: [
     ["H1", "Halting states of a TM", ["J25b#16", "N24#16", "J25#15"], "Halting states are accept and reject."],
     ["H2", "L and its complement both RE", ["J24#17", "J25#19", "M26#17"], "If L and L̄ are recursively enumerable then L is recursive."],
@@ -80,6 +93,11 @@ const FAMILIES = {
 };
 // The topic chip on each question = syllabus unit
 const UNIT_RULES = {
+  srwc: [[5, /optical|fibre|fiber|vcsel|laser|photodiode|wdm|vlc|concentrator|uroof|ook/i],
+         [4, /millimet|60 ghz|wpan|magnet|uwb|ism|absorption|channel sounding|oxygen/i],
+         [3, /receiver|superheterodyne|intermediate|if stage|oscillator|transmitter|saw|selectivity|demodulation|rf amplifier|fm amplifier|fir/i],
+         [2, /antenna|directivity|aperture|isotropic|dipole|patch|coding|manchester|nrz|rz|spread|hopping|process gain|propagation/i],
+         [1, /./]],
   cn: [[5, /tcp|udp|port|http|smtp|pop3|imap|dns|email|telnet|rtp|url|application|connect\(|transport layer/i],
        [4, /csma|aloha|hdlc|arq|window|hamming|crc|parity|frame|token bucket|token ring|flow control|collision|silly/i],
        [3, /rout|rip|ospf|bgp|eigrp|dijkstra|bellman|link-state|link state|ipv6|egp|spanning tree|subnet-zero/i],
@@ -96,7 +114,7 @@ const UNIT_RULES = {
         [2, /grammar|cfg|cnf|greibach|parse|ambiguous|derivation|yield|production|context|chomsky|type [0-3]|nullable|null production|\bcfl\b/i],
         [1, /./]]
 };
-const UNIT_NAMES = { cn: ["Introduction to networks", "Addressing", "Routing", "Medium access control", "Transport and application"], dm: ["Sets, relations, functions", "Counting and number theory", "Logic and proof", "Groups and coding", "Graphs"], fla: ["Finite automata and regex", "Grammars", "Pushdown automata", "Turing machines", "Complexity and decidability"] };
+const UNIT_NAMES = { srwc: ["Short-range standards", "Antennas, modulation, coding", "RF transmitters and receivers", "Millimetre wave and WPAN", "Optical and radio over fibre"], cn: ["Introduction to networks", "Addressing", "Routing", "Medium access control", "Transport and application"], dm: ["Sets, relations, functions", "Counting and number theory", "Logic and proof", "Groups and coding", "Graphs"], fla: ["Finite automata and regex", "Grammars", "Pushdown automata", "Turing machines", "Complexity and decidability"] };
 // questions to leave out of the quiz (answer not readable from the scan, or the scan's figure is needed)
 const SKIP = { dm: ["M24#18"], fla: ["J25#2", "J25#5", "J25#7", "N23#4", "N23#8", "N23#14"] };
 const DM_LOW = ["M26#11", "M26#15", "M25#11", "M25#20", "J24#11", "J25#11"];
@@ -126,9 +144,9 @@ function build(subj, guideFile, guideId, extraFilter) {
   for (const [fid, , members] of fams) for (const m of members) { if (famOf.has(m) && famOf.get(m) !== fid) problems.push(`${m} is in ${famOf.get(m)} and ${fid}`); famOf.set(m, fid); }
   const papers = [...new Set(all.map((x) => x.paper))];
   // order papers oldest -> newest
-  const order = ["Nov 2023", "Jan 2024", "May 2024", "Jul 2024", "Nov 2024", "May 2025", "Jul 2025", "Jul 2025 (Paper - 2)", "Nov 2025", "May 2026"];
+  const order = ["CLA-1 (2026)", "CLA-2 (2026)", "Nov 2023", "Jan 2024", "May 2024", "Jul 2024", "Nov 2024", "May 2025", "Jul 2025", "Jul 2025 (Paper - 2)", "Nov 2025", "May 2026"];
   papers.sort((a, b) => order.indexOf(a) - order.indexOf(b));
-  const paperLabel = (p) => "PYQ " + p;
+  const paperLabel = (p) => (/^CLA/.test(p) ? p : "PYQ " + p);
   const unitOf = (x) => UNIT_RULES[subj].find(([, re]) => re.test(x.q))[0];
   const questions = all.map((x) => ({ p: papers.indexOf(x.paper), n: x.n, q: x.q, o: x.opts, a: "ABCD".indexOf(x.a), unit: unitOf(x), ...(x.low ? { low: 1 } : {}), ...(famOf.has(x.id) ? { fam: famOf.get(x.id) } : {}) }));
   questions.sort((x, y) => y.p - x.p || x.n - y.n); // newest paper first
@@ -159,3 +177,4 @@ function build(subj, guideFile, guideId, extraFilter) {
 build("dm", "gen-discrete-mathematics.js", "gen-discrete-mathematics");
 build("fla", "gen-21csc301t.js", "gen-21csc301t");
 build("cn", "gen-21csc302j.js", "gen-21csc302j");
+build("srwc", "gen-21eco101t.js", "gen-21eco101t");
