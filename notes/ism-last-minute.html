@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ISM Last-Minute Note</title>
+<style>
+  :root { --ink:#16181d; --muted:#555d6b; --line:#c9ced8; --tint:#eef4f6; --accent:#0b5c74; --hot:#9d2b1f; --paper:#fff; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 14px/1.45 "Segoe UI", Arial, sans-serif; }
+  main { max-width: 820px; margin: 0 auto; padding: 16px; }
+  h1 { font-size: 24px; margin: 0 0 4px; color: var(--accent); }
+  h2 { font-size: 18px; margin: 22px 0 8px; padding: 6px 10px; background: var(--accent); color: #fff; border-radius: 4px; }
+  h3 { font-size: 15.5px; margin: 16px 0 6px; color: var(--accent); border-bottom: 2px solid var(--accent); padding-bottom: 2px; }
+  h4 { font-size: 14px; margin: 10px 0 4px; }
+  p { margin: 4px 0 8px; }
+  ul, ol { margin: 4px 0 8px; padding-left: 20px; }
+  li { margin: 1px 0; }
+  .asked { font-weight: 400; font-size: 12px; color: var(--muted); }
+  .tag { display: inline-block; font-size: 11px; font-weight: 700; padding: 1px 7px; border-radius: 10px; border: 1.5px solid var(--hot); color: var(--hot); vertical-align: middle; }
+  .tip { background: var(--tint); border-left: 4px solid var(--accent); padding: 8px 12px; margin: 8px 0; }
+  .meta { color: var(--muted); font-size: 12.5px; }
+  table { border-collapse: collapse; width: 100%; margin: 6px 0 10px; font-size: 13px; }
+  th, td { border: 1px solid var(--line); padding: 4px 7px; text-align: left; vertical-align: top; }
+  th { background: var(--tint); }
+  .scroll { overflow-x: auto; }
+  .flow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 8px 0 10px; }
+  .flow.col { flex-direction: column; align-items: stretch; max-width: 460px; gap: 3px; }
+  .flow.col .ar { text-align: center; }
+  .box { border: 1.5px solid var(--ink); border-radius: 6px; padding: 5px 9px; text-align: center; font-size: 12.5px; line-height: 1.3; background: #fff; }
+  .box b { display: block; }
+  .ar { font-weight: 700; color: var(--accent); }
+  .zone { border: 2px dashed var(--accent); border-radius: 8px; padding: 8px; display: flex; flex-direction: column; gap: 5px; align-items: stretch; }
+  .zone > span { font-size: 11.5px; font-weight: 700; color: var(--accent); text-align: center; }
+  .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 6px 0; }
+  .mono { font-family: Consolas, monospace; font-size: 12.5px; white-space: pre-wrap; background: #f5f6f8; border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; margin: 6px 0 10px; }
+  .mcq { columns: 2; column-gap: 18px; font-size: 12.3px; margin: 6px 0; padding-left: 18px; }
+  .mcq li { break-inside: avoid; margin: 0 0 4px; }
+  .mcq b { color: var(--accent); }
+  .pdf { display: inline-block; margin: 8px 0; padding: 7px 14px; border: 1.5px solid var(--accent); border-radius: 6px; color: var(--accent); text-decoration: none; font-weight: 700; }
+  @media (max-width: 600px) { .three { grid-template-columns: 1fr; } .mcq { columns: 1; } }
+  @page { size: A4; margin: 12mm 11mm; }
+  @media print {
+    body { font-size: 11.4px; }
+    main { max-width: none; padding: 0; }
+    h1 { font-size: 20px; }
+    h2 { font-size: 14.5px; margin-top: 12px; -webkit-print-color-adjust: exact; print-color-adjust: exact; break-after: avoid; }
+    h3 { font-size: 13px; margin-top: 10px; break-after: avoid; }
+    h4 { font-size: 11.8px; break-after: avoid; }
+    table, .flow, .three, .tip, .mono { break-inside: avoid; }
+    table { font-size: 10.6px; }
+    .box { font-size: 10.4px; }
+    .mono { font-size: 10px; }
+    .mcq { font-size: 10px; }
+    th, .tip, .mono { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .pdf { display: none; }
+  }
+</style>
+</head>
+<body>
+<main>
+
+<h1>Information Storage and Management — Last-Minute Note</h1>
+<p class="meta">21CSE359T · from 4 papers (May 2025, Jul 2025, Nov 2025, May 2026) and your unit notes. Paper pattern: 20 MCQs (20) · Q21–Q25 either/or, 8 marks each (40) · Q26 or Q27 (15). AWS, Google Cloud, safe-home and open-source tool details are general knowledge, not from your notes.</p>
+<a class="pdf" href="../index.html#/g/gen-21cse359t">← Back to guide</a>
+<a class="pdf" href="ism-last-minute.pdf">Download PDF</a>
+
+<div class="tip"><b>If you have 2 hours, study in this order</b>
+<ol>
+<li>Hospital 15-mark answer (Part C) — 25 min</li>
+<li>The three "every paper" topics: Fibre Channel SAN, security domains and access control, logical network perimeter + cloud usage monitor — 35 min</li>
+<li>Business impact analysis, backup steps, data types — 30 min</li>
+<li>All past MCQs at the end of this note — 20 min</li>
+<li>Redraw the diagrams once and redo the availability sum — 10 min</li>
+</ol></div>
+
+<h2>Part C — 15-mark model answers</h2>
+
+<h3>1. Hospital storage scenario <span class="tag">Q26 in 3 of 4 papers</span></h3>
+<p class="asked">May 2025 (storage challenges, service levels) · Nov 2025 (X-ray data: core elements, challenges, value of data) · May 2026 (challenges, suggest architecture)</p>
+<h4>(i) Core elements of the data center</h4>
+<div class="flow">
+  <div class="box"><b>Clients</b>doctors, staff</div><span class="ar">→</span>
+  <div class="box"><b>Network</b>Gigabit Ethernet</div><span class="ar">→</span>
+  <div class="box"><b>Server + OS</b>UNIX server running the application and DBMS</div><span class="ar">→</span>
+  <div class="box"><b>Storage network</b>SAN</div><span class="ar">→</span>
+  <div class="box"><b>Storage array</b>e.g. CLARiiON, 6 TB</div>
+</div>
+<table><tr><th>Element</th><th>In the hospital</th><th>Why it is needed</th></tr>
+<tr><td>Application</td><td>Patient record / X-ray software</td><td>Provides the logic for computing</td></tr>
+<tr><td>DBMS</td><td>Oracle holding records and large image objects</td><td>Stores and retrieves data in an organised way</td></tr>
+<tr><td>Server and OS</td><td>UNIX server</td><td>Platform that runs application and database</td></tr>
+<tr><td>Network</td><td>Gigabit Ethernet</td><td>Path between users, servers and storage</td></tr>
+<tr><td>Storage array</td><td>Disk array with usable 6 TB</td><td>Keeps data persistently and protects it</td></tr></table>
+<h4>(ii) Challenges in meeting the service levels</h4>
+<ul>
+<li><b>Exploding data:</b> every scan adds large files; capacity runs out.</li>
+<li><b>Performance:</b> doctors need images within seconds, even at peak load.</li>
+<li><b>Availability:</b> 24×7 access; no single point of failure.</li>
+<li><b>Data protection:</b> large backups must finish in a short backup window and restore quickly (RPO, RTO).</li>
+<li><b>Security and compliance:</b> patient privacy (HIPAA-type rules), access control, audit trail, long retention.</li>
+<li><b>Scalability, cost and manageability:</b> grow without downtime, within budget, with a small team.</li>
+</ul>
+<h4>(iii) Value of patient data changes over time</h4>
+<div class="flow">
+  <div class="box"><b>New scan</b>very high value: diagnosis</div><span class="ar">→</span>
+  <div class="box"><b>After treatment</b>lower, rarely read</div><span class="ar">→</span>
+  <div class="box"><b>Retention period</b>kept for history and legal use</div><span class="ar">→</span>
+  <div class="box"><b>Patient returns / research</b>value rises again</div><span class="ar">→</span>
+  <div class="box"><b>End of retention</b>dispose securely</div>
+</div>
+<p>This is <b>information lifecycle management</b>: move data to cheaper tiers as its value drops (fast disks → high-capacity disks → archive).</p>
+<h4>(iv) Suggested architecture, with reasons</h4>
+<ul>
+<li><b>FC SAN</b> with two fabrics and multipathing — fast block access, no single point of failure.</li>
+<li><b>RAID 1+0</b> for the database (many small writes); <b>RAID 6</b> for image stores (survives two disk failures).</li>
+<li><b>NAS / unified storage</b> for shared department files; <b>CAS / object storage</b> for old images (integrity, retention).</li>
+<li><b>Backup</b> weekly full + daily incremental or cumulative; <b>replication to a remote DR site</b>.</li>
+<li><b>Security:</b> zoning, LUN masking, role-based access, encryption, audit logs.</li>
+</ul>
+
+<h3>2. Backup granularity with restore example <span class="tag">Nov 2025 Q27</span></h3>
+<p>Backup granularity = how much data is selected each time, based on RPO. Three levels:</p>
+<div class="scroll"><table><tr><th></th><th>Full</th><th>Incremental</th><th>Cumulative (differential)</th></tr>
+<tr><td>Copies</td><td>All data</td><td>Changes since the <b>last backup of any type</b></td><td>Changes since the <b>last full</b> backup</td></tr>
+<tr><td>Backup time / space</td><td>Most</td><td>Least</td><td>Grows each day</td></tr>
+<tr><td>Restore</td><td>Fastest (1 set)</td><td>Slowest (full + all incrementals)</td><td>Fast (full + last cumulative)</td></tr></table></div>
+<div class="mono">Mon evening: FULL    Tue / Wed / Thu: files added or changed    Fri morning: corruption, restore
+
+Incremental restore = Mon full + Tue incr + Wed incr + Thu incr   (4 sets)
+Cumulative restore  = Mon full + Thu cumulative                    (2 sets)</div>
+<p><b>E-commerce frequency (May 2025):</b> weekly full, daily cumulative, transaction logs every few minutes to an hour; sale season: more frequent. Decide with RPO and RTO.</p>
+
+<h3>3. College office Mini NAS → unified storage <span class="tag">May 2026 Q27</span></h3>
+<ul>
+<li><b>Needs:</b> shared files, backups of office PCs, remote access, student and exam records, low cost, simple management.</li>
+<li><b>Limits of a mini NAS:</b> small capacity, single controller and power supply (single point of failure), modest performance, mostly file access only.</li>
+<li><b>Unified storage</b> serves <b>file</b> (NFS, CIFS), <b>block</b> (iSCSI, FC) and <b>object</b> access from one system.</li>
+<li><b>Improvements:</b> CIFS/NFS shares for staff; iSCSI volumes for the database and virtual machines; archive or cloud tier for old records; RAID 5/6, snapshots, off-site or cloud backup; redundant controllers and power; VPN with strong authentication for remote access; one management console.</li>
+</ul>
+<p class="meta">Other past Part C topics are answered below: AWS backup (Unit 3, Jul 2025), security framework in Google Cloud (Unit 4, May 2025), information and its evolution (Unit 1, Jul 2025).</p>
+
+<h2>Unit 1 — Storage basics (Q21)</h2>
+
+<h3>Data, information and types of data <span class="asked">May 2025 · Jul 2025 · May 2026</span></h3>
+<p><b>Data</b> = raw facts. <b>Information</b> = intelligence and knowledge derived from processing data.</p>
+<table><tr><th>Type</th><th>Meaning and examples</th><th>Storage mechanism</th></tr>
+<tr><td><b>Structured</b></td><td>Rows and columns, rigid format: bank accounts, orders</td><td>DBMS on block storage (SAN / DAS)</td></tr>
+<tr><td><b>Unstructured</b></td><td>Cannot fit rows and columns, hard to query: e-mail, images, video, .doc, .pdf (most enterprise data)</td><td>File storage (NAS), object storage, CAS</td></tr>
+<tr><td>Semi-structured (extra)</td><td>Tags but no fixed table: XML, JSON, logs</td><td>NoSQL / object storage</td></tr></table>
+<p><b>Key challenges in managing information:</b> exploding digital universe; increasing dependency on information; changing value of information.</p>
+
+<h3>Evolution of storage and the data center <span class="asked">Jul 2025 · Nov 2025</span></h3>
+<div class="flow">
+  <div class="box"><b>DAS</b>disks inside / attached to one server</div><span class="ar">→</span>
+  <div class="box"><b>RAID</b>protection + speed</div><span class="ar">→</span>
+  <div class="box"><b>NAS</b>file sharing over IP</div><span class="ar">→</span>
+  <div class="box"><b>SAN</b>shared block storage over FC</div><span class="ar">→</span>
+  <div class="box"><b>IP SAN</b>iSCSI, FCIP</div><span class="ar">→</span>
+  <div class="box"><b>Object / Cloud</b>elastic, on demand</div>
+</div>
+<p><b>Five core elements:</b> Application, DBMS, Server and OS, Network, Storage array.<br>
+<b>Key requirements:</b> availability, security, scalability, performance, data integrity, capacity, manageability.<br>
+<b>Heterogeneous / Google-scale data center (Jul 2025):</b> mix of vendors, DAS + NAS + SAN + object storage, virtualised and software-managed, data replicated across sites, moved between tiers as its value changes.</p>
+
+<h3>Physical devices and logical components <span class="asked">Nov 2025</span></h3>
+<div class="flow">
+  <div class="box">HDD / SSD</div><span class="ar">→</span><div class="box">RAID set</div><span class="ar">→</span><div class="box">LUN</div><span class="ar">→</span><div class="box">Volume group</div><span class="ar">→</span><div class="box">Logical volume</div><span class="ar">→</span><div class="box">File system</div><span class="ar">→</span><div class="box">Application</div>
+</div>
+<ul>
+<li><b>LVM</b> virtualises storage: physical volumes (disks or partitions) → volume group → logical volumes that can be resized, concatenated or striped.</li>
+<li><b>Mismatches hurt:</b> wrong RAID level for the workload, HDD where SSD is needed, misaligned partitions, wrong block size → slow I/O, wasted capacity, hot spots, harder recovery.</li>
+</ul>
+<h4>Sharing files between host and virtual machine <span class="asked">May 2025</span></h4>
+<ol><li>Install VM tools / guest additions.</li><li>Create a <b>shared folder</b> on the host and map it in the guest.</li><li>Or use a <b>network share</b> (SMB/CIFS, NFS) over the virtual network.</li><li>Or drag-and-drop / shared clipboard, attach a virtual disk, or USB pass-through.</li><li>Set read/write permissions.</li></ol>
+
+<h3>Intelligent storage system and cache <span class="asked">Nov 2025</span></h3>
+<div class="flow">
+  <div class="box">Host</div><span class="ar">⇄</span><div class="box"><b>Front end</b>ports, controllers</div><span class="ar">⇄</span><div class="box"><b>Cache</b>data store + tag RAM</div><span class="ar">⇄</span><div class="box"><b>Back end</b>ports, controllers</div><span class="ar">⇄</span><div class="box"><b>Physical disks</b></div>
+</div>
+<ul>
+<li><b>Why cache:</b> memory is far faster than disk; hides mechanical delay.</li>
+<li><b>Read:</b> <i>read hit</i> — data found in cache, returned at once; <i>read miss</i> — read from disk into cache, then to host. Prefetch reads ahead for sequential I/O. Hit ratio = read hits ÷ total reads.</li>
+</ul>
+<table><tr><th>Write-back</th><th>Write-through</th></tr><tr><td>Acknowledge as soon as data is in cache; disk written later. Fast; risk if cache fails.</td><td>Write to cache and disk, then acknowledge. Safe; slower.</td></tr></table>
+<p><b>Flushing:</b> idle flushing, high-watermark flushing, forced flushing (LWM stops it). <b>Replacement:</b> LRU / MRU. <b>Protection:</b> cache mirroring, cache vaulting.</p>
+
+<h2>Unit 2 — SAN, IP SAN, NAS, CAS (Q22)</h2>
+
+<h3>Fibre Channel SAN <span class="tag">every paper</span></h3>
+<p>A <b>SAN</b> is a dedicated high-speed network that lets many servers share block storage; it improves utilisation compared with DAS.</p>
+<p><b>Components:</b> node ports (host HBA, array, tape library; full duplex, Tx/Rx) · cables (<b>multimode</b>: short distance, modal dispersion; <b>single-mode</b>: long distance) and connectors · interconnect devices (hubs, switches, directors) · storage arrays · SAN management software.</p>
+<div class="scroll"><table><tr><th></th><th>Point-to-point</th><th>Arbitrated loop (FC-AL)</th><th>Switched fabric (FC-SW)</th></tr>
+<tr><td>Wiring</td><td>Host ↔ array directly</td><td>Shared loop through a hub</td><td>Every node to a switch</td></tr>
+<tr><td>Pros</td><td>Simple, full bandwidth</td><td>Cheap</td><td>Dedicated bandwidth, scales to about 15 million nodes, easy to add devices</td></tr>
+<tr><td>Cons</td><td>Only two devices</td><td>Shared bandwidth, arbitration, up to 126 ports, adding a node disturbs the loop</td><td>Costlier</td></tr></table></div>
+<table><tr><th>Layer</th><th>Job</th></tr>
+<tr><td>FC-4</td><td>Maps upper protocols (SCSI, IP) into FC</td></tr>
+<tr><td>FC-3</td><td>Not implemented</td></tr>
+<tr><td>FC-2</td><td>Framing, sequences, exchanges, flow control</td></tr>
+<tr><td>FC-1</td><td>Encoding / decoding (8b/10b)</td></tr>
+<tr><td>FC-0</td><td>Physical media and signals</td></tr></table>
+<ul>
+<li><b>Addressing:</b> WWN (64-bit, permanent: WWNN, WWPN); FC address (24-bit: domain, area, port). <b>Ports:</b> N (node), F (fabric), E (switch to switch), G (generic), NL / FL (loop).</li>
+<li><b>Zoning</b> (switch: which ports can talk) and <b>LUN masking</b> (array: which host sees which LUN).</li>
+<li><b>Hospital example:</b> app and database servers → dual HBAs → two FC switches → array with RAID; multipathing for failover.</li>
+</ul>
+
+<h3>IP SAN, iSCSI and "components of FC in iSCSI" <span class="asked">Jul 2025 · May 2026</span></h3>
+<p><b>iSCSI</b> carries SCSI commands over TCP/IP (port 3260). Components: <b>initiator</b> (host: NIC, TOE card or iSCSI HBA), <b>target</b> (array or iSCSI gateway), <b>IP network</b>. Names: IQN (<code>iqn.2008-02.com.example:disk1</code>) or EUI. Discovery: SendTargets or iSNS.</p>
+<div class="flow"><b>Native:</b><div class="box">iSCSI host</div><span class="ar">→ IP network →</span><div class="box">iSCSI-capable array</div></div>
+<div class="flow"><b>Bridged:</b><div class="box">iSCSI host</div><span class="ar">→ IP →</span><div class="box"><b>iSCSI gateway</b>iSCSI target to host, FC initiator to array</div><span class="ar">→ FC →</span><div class="box">FC array</div></div>
+<div class="scroll"><table><tr><th>Function</th><th>In FC SAN</th><th>In iSCSI</th></tr>
+<tr><td>Host adapter</td><td>FC HBA</td><td>NIC / TOE / iSCSI HBA</td></tr>
+<tr><td>Switching</td><td>FC switch, director</td><td>Ethernet switch, IP router</td></tr>
+<tr><td>Device identity</td><td>WWN, 24-bit FC address</td><td>IQN / EUI, IP address</td></tr>
+<tr><td>Storage end</td><td>FC array front-end port</td><td>iSCSI target port or gateway</td></tr>
+<tr><td>Discovery</td><td>Fabric name server</td><td>iSNS / SendTargets</td></tr></table></div>
+<table><tr><th>iSCSI</th><th>FCIP</th><th>FCoE</th></tr><tr><td>SCSI over TCP/IP; low cost</td><td>Tunnels FC frames over IP to join distant SANs</td><td>FC frames directly over lossless Ethernet (CNA, FCoE switch); less cabling</td></tr></table>
+
+<h3>NAS <span class="asked">Nov 2025 · May 2026</span></h3>
+<table><tr><th>General-purpose server</th><th>NAS device</th></tr><tr><td>Runs any application on a general OS</td><td>Dedicated to file serving with a specialised OS; NFS, CIFS</td></tr></table>
+<p><b>Parts:</b> NAS head (CPU, memory, network cards, optimised OS, NFS/CIFS) + storage array.</p>
+<p><b>I/O operation:</b> (1) client packs a file request in TCP/IP → (2) NAS receives it → (3) NAS head converts it to block I/O to storage → (4) data returns and is packed as a file reply → (5) sent to client.</p>
+<p><b>Benefits:</b> comprehensive access to information, improved efficiency, flexibility (UNIX and Windows), centralised storage, simplified management, scalability, high availability, security.</p>
+
+<h3>Object storage, CAS and unified storage <span class="asked">May 2025 · May 2026</span></h3>
+<ul>
+<li><b>Object storage (OSD):</b> data + metadata + attributes + object ID in a <b>flat address space</b> (no folders). Parts: nodes (metadata and storage services), private network, disks. Self-managed, scalable, platform independent.</li>
+<li><b>College design:</b> web / app server → OSD nodes (student records, videos, scanned certificates) → disks; replicate for safety.</li>
+<li><b>CAS:</b> object storage for <b>fixed content</b>; address made by hashing the content. Authenticity, integrity, location independence, single-instance storage, retention enforcement.</li>
+<li><b>Unified storage:</b> file + block + object in one system.</li>
+</ul>
+
+<h2>Unit 3 — Business continuity, backup, availability (Q23)</h2>
+
+<h3>Business continuity (BC) <span class="asked">Jul 2025</span></h3>
+<p>An integrated, enterprise-wide process with all activities needed to reduce the impact of planned and unplanned downtime.</p>
+<p><b>Terms:</b> DR (part of BC), <b>RPO</b> (how much data loss is acceptable), <b>RTO</b> (how fast to recover), hot / cold site, single point of failure.</p>
+<div class="flow">
+  <div class="box">1. Establish objectives</div><span class="ar">→</span><div class="box">2. Analyse (BIA, risk)</div><span class="ar">→</span><div class="box">3. Design and develop</div><span class="ar">→</span><div class="box">4. Implement</div><span class="ar">→</span><div class="box">5. Train, test, assess, maintain</div><span class="ar">↺</span>
+</div>
+<p><b>Advantages for backup planning:</b> clear RPO/RTO decide how often and what to back up; less data loss and downtime; faster restore; compliance; customer trust.</p>
+
+<h3>Business impact analysis — 9 tasks <span class="asked">Nov 2025 · May 2026</span></h3>
+<div class="scroll"><table><tr><th>Task</th><th>Why</th></tr>
+<tr><td>1. Determine the business areas</td><td>Defines the scope</td></tr>
+<tr><td>2. Identify key processes critical in each area</td><td>Know what must not stop</td></tr>
+<tr><td>3. Find their applications, databases, hardware, software</td><td>Know what they depend on</td></tr>
+<tr><td>4. Estimate cost of failure of each process</td><td>Justify spending and set priority</td></tr>
+<tr><td>5. Calculate maximum tolerable outage; define RTO, RPO</td><td>Recovery targets</td></tr>
+<tr><td>6. Establish minimum resources needed</td><td>Plan the recovery set-up</td></tr>
+<tr><td>7. Determine recovery strategies and their cost</td><td>Choose feasible solutions</td></tr>
+<tr><td>8. Optimise backup and recovery by business priority</td><td>Most critical recovers first</td></tr>
+<tr><td>9. Analyse current BC readiness, improve future planning</td><td>Close the gaps</td></tr></table></div>
+<table><tr><th></th><th>Failure analysis</th><th>Business impact analysis</th></tr>
+<tr><td>Looks at</td><td>Infrastructure components (physical and virtual)</td><td>Business processes and their cost of outage</td></tr>
+<tr><td>Question</td><td>What can fail?</td><td>What does the failure cost the business?</td></tr>
+<tr><td>Output</td><td>Single points of failure and fault tolerance: redundant HBAs/switches/ports, multipathing, RAID, clustering</td><td>Priorities, RTO, RPO, recovery strategy</td></tr></table>
+
+<h3>Downtime and information availability <span class="asked">Jul 2025 · Nov 2025</span></h3>
+<p><b>Impact:</b> lost productivity, lost revenue, poor financial performance, damaged reputation.</p>
+<div class="mono">MTBF = total uptime / number of failures        MTTR = total downtime / number of failures
+IA   = MTBF / (MTBF + MTTR)  =  uptime / (uptime + downtime)
+
+Nov 2025: 24 h x 5 days = 120 h.  Down: Mon 3 + Tue 2 + Thu 4 + Fri 3 = 12 h (4 failures)
+          Uptime 108 h.  MTBF = 27 h, MTTR = 3 h.   IA = 27 / 30 = 90 %</div>
+<table><tr><th>Availability</th><th>99%</th><th>99.9%</th><th>99.99% (four 9s)</th><th>99.999%</th></tr><tr><td>Downtime per year</td><td>3.65 days</td><td>8.76 h</td><td>52.6 min</td><td>5.26 min</td></tr></table>
+
+<h3>Backup architecture and operations <span class="asked">May 2025 · May 2026</span></h3>
+<div class="flow">
+  <div class="box"><b>Backup clients</b>servers with data</div><span class="ar">data →</span><div class="box"><b>Storage node</b>writes the media</div><span class="ar">→</span><div class="box"><b>Backup device</b>tape / disk</div>
+</div>
+<div class="flow"><div class="box"><b>Backup server</b>schedules; keeps the backup catalog</div><span class="ar">⇄ controls clients and storage node, receives metadata</span></div>
+<table><tr><th>Backup</th><th>Restore</th></tr><tr><td><ol><li>Server starts the scheduled job</li><li>Reads the catalog</li><li>Tells storage node to load media; clients to send</li><li>Clients send data to node, metadata to server</li><li>Node writes to device</li><li>Node reports; server updates catalog</li></ol></td><td><ol><li>Server searches the catalog for the data</li><li>Tells storage node to load the media</li><li>Device reads the data</li><li>Node sends data to the client</li><li>Node sends restore metadata to server</li><li>Server updates the catalog</li></ol></td></tr></table>
+<p><b>Topologies:</b> <i>direct-attached</i> (device on the client, only metadata on LAN) · <i>LAN-based</i> (data and metadata over LAN) · <i>SAN-based / LAN-free</i> (data over SAN) · <i>mixed</i>.</p>
+<p><b>Virtual machines:</b> <i>traditional</i> (agent in the VM or hypervisor) vs <i>image-based</i> (hypervisor snapshot saved as an image, backed up through a proxy server; low load, quick VM restore).</p>
+<h4>Backup in AWS for sensitive data in a virtual environment <span class="asked">Jul 2025 Part C</span></h4>
+<ul><li>AWS Backup for central schedules and retention; EBS snapshots (incremental) and machine images for VMs; database automated backups.</li><li>S3 with versioning for files; S3 Glacier for archive; copy to another region for DR.</li><li>Protect: KMS encryption at rest, TLS in transit, IAM least privilege + MFA, vault lock (immutable), CloudTrail audit.</li><li>Test restores regularly against RPO/RTO.</li></ul>
+<p><b>ESI (electronic information):</b> e-mails, documents, databases, metadata usable in legal cases (Federal Rules of Civil Procedure and of Evidence). <b>Spoliation</b> = destroying or altering evidence.</p>
+
+<h2>Unit 4 — Storage security and management (Q24)</h2>
+
+<h3>Security framework and risk triad <span class="asked">Jul 2025 · Nov 2025</span></h3>
+<p><b>Four goals:</b> confidentiality, integrity, availability, accountability.</p>
+<div class="flow">
+  <div class="box"><b>Threat</b>attacker / event</div><span class="ar">uses →</span><div class="box"><b>Vulnerability</b>weakness</div><span class="ar">to harm →</span><div class="box"><b>Asset</b>information, hardware, software</div><span class="ar">⇒ RISK</span>
+</div>
+<ul>
+<li><b>Assets:</b> the most important is information; security must give easy access to authorised users and be hard for attackers.</li>
+<li><b>Threats:</b> passive (unauthorised access, snooping) and active (data modification, denial of service, repudiation).</li>
+<li><b>Vulnerabilities:</b> judged by attack surface, attack vector and work factor.</li>
+<li><b>Controls:</b> technical and non-technical; preventive, detective, corrective.</li>
+</ul>
+
+<h3>Storage security domains and access control <span class="tag">every paper</span></h3>
+<div class="three">
+  <div class="box"><b>1. Application access</b>hosts and applications reading and writing data over the storage network</div>
+  <div class="box"><b>2. Management access</b>administrators managing arrays and switches</div>
+  <div class="box"><b>3. Backup, replication, archive</b>copies sent to backup media and DR site</div>
+</div>
+<div class="scroll"><table><tr><th>Domain</th><th>Threats</th><th>Controls</th></tr>
+<tr><td>Application access</td><td>Spoofing host or user identity, privilege elevation, unauthorised host, snooping, theft of media</td><td>Authentication (CHAP, Kerberos), authorisation (ACLs), <b>zoning</b>, <b>LUN masking</b>, port binding, port lockdown / lockout, persistent port disable, encryption (IPSec in flight, at rest), physical security</td></tr>
+<tr><td>Management access</td><td>Spoofed identity, elevated privilege, unauthorised management host</td><td>Strong / multi-factor authentication, <b>RBAC</b>, separation of duties, SSH / SSL (not Telnet), private management network, audit logs</td></tr>
+<tr><td>Backup, replication, archive</td><td>Spoofed DR site, tampering, snooping, denial of service</td><td>Mutual authentication, access control for backup software, encryption of media and links, same security at the DR site</td></tr></table></div>
+<p><b>Safe-home example (May 2025):</b> app access = family users log in with MFA to see cameras; management = only owner/admin changes settings; backup = encrypted video copies to cloud.</p>
+<p><b>SSH access (May 2026):</b> generate a key pair (<code>ssh-keygen</code>) → put the public key on the server → connect with the private key (<code>ssh -i key user@host</code>) → disable password login, log every session.</p>
+
+<h3>Monitoring parameters and management <span class="asked">May 2025 · May 2026</span></h3>
+<table><tr><th>Parameter</th><th>What is watched</th></tr>
+<tr><td>Accessibility</td><td>Are hosts, ports, switches, disks up?</td></tr>
+<tr><td>Capacity</td><td>Used and free space, ports available</td></tr>
+<tr><td>Performance</td><td>Response time, IOPS, throughput, utilisation</td></tr>
+<tr><td>Security</td><td>Failed logins, unauthorised access, configuration changes</td></tr></table>
+<p><b>Alerts:</b> information, warning, fatal. <b>Management activities:</b> availability management, capacity management, performance management, security management, reporting, and storage provisioning.</p>
+<p><b>Security framework in Google Cloud (May 2025, May 2026):</b> apply the four goals — IAM roles and MFA (confidentiality), encryption at rest and in transit with key management (integrity, confidentiality), replication across zones (availability), audit logs and monitoring (accountability); add VPC firewall rules and compliance checks.</p>
+
+<h2>Unit 5 — Cloud (Q25)</h2>
+
+<h3>Characteristics and service models <span class="asked">May 2025 · Jul 2025</span></h3>
+<p><b>Five characteristics:</b> on-demand self-service, broad network access, resource pooling, rapid elasticity, measured service. <b>Benefits:</b> low capital cost, scale on demand, availability, access anywhere, managed backups.</p>
+<div class="scroll"><table><tr><th></th><th>IaaS</th><th>PaaS</th><th>SaaS</th></tr>
+<tr><td>You get</td><td>VMs, storage, network</td><td>Platform to deploy your apps</td><td>A ready application</td></tr>
+<tr><td>You control</td><td>OS and applications</td><td>Your applications</td><td>Only some settings</td></tr>
+<tr><td>Examples</td><td>Amazon EC2, Compute Engine</td><td>Google App Engine, Azure</td><td>Salesforce, Gmail, EMC Mozy</td></tr></table></div>
+
+<h3>Deployment models <span class="asked">Nov 2025 · May 2026</span></h3>
+<div class="scroll"><table><tr><th>Model</th><th>Who uses it</th><th>Remote storage use</th></tr>
+<tr><td>Public</td><td>Anyone; shared, cheap, elastic</td><td>General files, backup, archive</td></tr>
+<tr><td>Private</td><td>One organisation; most control</td><td>Sensitive records</td></tr>
+<tr><td>Community</td><td>Organisations with shared concerns (government agencies)</td><td>Shared regulated data</td></tr>
+<tr><td>Hybrid</td><td>Two or more combined</td><td>Sensitive data private, rest public</td></tr></table></div>
+<p><b>E-commerce with payment data (Nov 2025): choose HYBRID.</b> Customer and payment data stay in the private cloud (full control, privacy compliance); website, catalogue and peak-season load go to the public cloud (elastic, cheaper); join them with an encrypted VPN.</p>
+
+<h3>Logical network perimeter <span class="tag">cloud mechanism in every paper</span></h3>
+<p>Isolation of a network environment from the rest of the network: a virtual boundary around related cloud resources, even if physically spread out. <b>Purposes:</b> keep out non-authorised users, non-users and other consumers; control bandwidth. <b>Built with:</b> a <b>virtual firewall</b> (filters traffic to and from the isolated network) and a <b>virtual network</b> (usually VLANs).</p>
+<div class="flow">
+  <div class="zone"><span>Perimeter 1: consumer on-premise</span><div class="box">Users and servers</div><div class="box">Virtual firewall</div></div>
+  <span class="ar">⇄ VPN (encrypted) ⇄</span>
+  <div class="zone"><span>Perimeter 2: cloud provider</span><div class="box">Virtual firewall</div><div class="box">Virtual servers and storage on a virtual network</div></div>
+</div>
+
+<h4>Safe-home automation inside a perimeter <span class="asked">May 2026</span></h4>
+<p>Sensors and cameras → home gateway → VPN → perimeter (virtual firewall, virtual network) → application server + database + cloud storage → mobile alerts.</p>
+<div class="mono">create virtual_network "home-net"
+create firewall: allow HTTPS from app users and VPN from home gateway; deny everything else
+deploy app_server and database inside home-net
+loop:
+    reading = gateway.read_sensors()          # door, motion, smoke
+    store(reading)
+    if reading is dangerous:  alert(owner);  sound_alarm()</div>
+
+<h3>Cloud usage monitor <span class="asked">May 2025 · Jul 2025</span></h3>
+<p>A lightweight, autonomous program that collects and processes IT resource usage data and stores it in a <b>log database</b> (billing, reports, scaling).</p>
+<table><tr><th>Agent</th><th>How it works</th><th>Used for</th></tr>
+<tr><td>Monitoring agent</td><td>Event-driven intermediary on the communication path; intercepts messages</td><td>Network traffic, message counts</td></tr>
+<tr><td>Resource agent</td><td>Receives events from resource software</td><td>Start, suspend, resume, vertical scaling</td></tr>
+<tr><td>Polling agent</td><td>Asks resources at intervals</td><td>Uptime and downtime</td></tr></table>
+<table><tr><th></th><th>Cloud monitoring</th><th>Monitoring a physical university server</th></tr>
+<tr><td>What</td><td>Virtual resources, per-use metering</td><td>CPU, disk, power, temperature of one machine</td></tr>
+<tr><td>How</td><td>Agents + provider dashboards; auto-scaling</td><td>Local tools; manual upgrades</td></tr></table>
+
+<h3>Other mechanisms and open-source tools <span class="asked">Jul 2025</span></h3>
+<ul>
+<li><b>Virtual server</b> (emulates a physical server; shared host), <b>cloud storage device</b> (levels: files, blocks, datasets, objects), <b>resource replication</b> (copies for availability and performance), <b>ready-made environment</b> (pre-built platform).</li>
+<li><b>Cloud storage gateway:</b> turns cloud APIs into iSCSI / NFS / CIFS for local applications.</li>
+</ul>
+<table><tr><th>Tool</th><th>Strength</th></tr>
+<tr><td>OpenStack</td><td>Large, modular IaaS: Nova (compute), Cinder (block), Swift (object), Neutron (network), Keystone (identity)</td></tr>
+<tr><td>Eucalyptus</td><td>Private / hybrid cloud with AWS-compatible APIs</td></tr>
+<tr><td>OpenNebula</td><td>Simple, lightweight data-center virtualisation, KVM / VMware</td></tr></table>
+
+<h2>All past MCQs with answers</h2>
+<p class="meta">Every question from the four papers, grouped by unit (4 per unit in each paper). ★ = asked in more than one paper. (check) = I'm less sure; verify in your notes.</p>
+<h4>Unit 1: Storage basics</h4>
+<ol class="mcq"><li>Information Storage Management mainly deals with — <b>Managing data storage infrastructure</b></li>
+<li>Evolution of storage architecture began with — <b>DAS</b></li>
+<li>A key component of a data center — <b>Storage array</b></li>
+<li>RAID 0 provides — <b>Striping</b></li>
+<li>Creates and controls host-level logical storage — <b>Logical Volume Manager</b></li>
+<li>Core element of a data center that provides the logic for computing operations — <b>Application</b></li>
+<li>Organisations process ___ to derive the ___ needed for daily operations — <b>Data and information</b></li>
+<li>Most expensive storage per GB — <b>Solid state drive</b></li>
+<li>Large boxes that hold lots of hard disks — <b>Disk array</b></li>
+<li>Device generally used for long-term (archival) storage — <b>Tape cartridges</b></li>
+<li>Ensures adherence to government regulations on integrity, access and retention of data — <b>Data compliance</b></li>
+<li>Most basic level of storage — <b>DAS</b></li>
+<li>Task manager is used to — <b>Manage tasks</b> (check)</li>
+<li>Reducing storage needs by eliminating redundant data — <b>Data de-duplication</b></li></ol>
+<h4>Unit 2: SAN, IP SAN, NAS</h4>
+<ol class="mcq"><li>★ Data storage technology used in the data center — <b>SAN</b></li>
+<li>★ Three differences, SAN vs NAS: i) SAN costlier but faster ii) NAS uses TCP/IP iii) NAS needs an HBA on the host iv) SAN uses its own protocols to the fabric — <b>i, ii, iv</b></li>
+<li>★ I/O requests to disk storage on a SAN are called — <b>Block I/Os</b></li>
+<li>FC SAN uses ___ for communication — <b>Fibre Channel</b></li>
+<li>Modal dispersion occurs in — <b>Multimode fiber</b></li>
+<li>FC arbitrated loop occurs when ___ are used — <b>Hubs</b></li>
+<li>FALSE statement — <b>iSCSI gateway is configured as an FC target</b></li>
+<li>Carries Fibre Channel traffic directly over Ethernet without separate cabling — <b>FCoE</b></li>
+<li>SAS inherited the multi-channel concept from — <b>InfiniBand</b> (check)</li>
+<li>FC layer that maps SCSI block commands into FC frames — <b>FC-4</b></li>
+<li>Decoupling hosts and real targets in a data center is useful because it — <b>Allows dynamic configuration of targets without the host knowing</b></li>
+<li>Assigning storage (server disk space) to optimise SAN performance — <b>Storage provisioning</b></li>
+<li>A NAS solution suits which data environment — <b>Shared access</b></li>
+<li>In the SAN storage model the OS views storage resources as ___ devices — <b>SCSI</b></li></ol>
+<h4>Unit 3: Business continuity and backup</h4>
+<ol class="mcq"><li>Multipathing improves — <b>Availability</b></li>
+<li>Business continuity ensures the working of — <b>Business operations during failure</b></li>
+<li>Backup granularity refers to — <b>Level of data selection</b></li>
+<li>Disaster recovery is a part of — <b>BC</b></li>
+<li>Electronically Stored Information in legal proceedings — <b>Digital data such as emails, documents, databases and metadata on electronic devices</b></li>
+<li>Downtime results in (i) loss of productivity (ii) loss of revenue (iii) poor financial performance — <b>(i), (ii) and (iii)</b></li>
+<li>BMR in backup means — <b>Bare metal recovery</b></li>
+<li>___ backup is much faster than full backup but takes longer to restore — <b>Incremental</b></li>
+<li>Precautions taken so that the effects of a disaster are minimised — <b>Disaster recovery</b></li>
+<li>Mechanism with the highest level of data protection — <b>RAID 6</b></li>
+<li>MTBF 100,000 h, MTTR 30 min: average downtime per year — <b>2.6 minutes</b></li>
+<li>Without this practice, backing up data is virtually useless — <b>Data recovery</b> (check)</li>
+<li>SAS port identifier is — <b>64 bit</b></li>
+<li>Most space-efficient backup technique — <b>Incremental</b></li>
+<li>To decide a backup strategy you should consider — <b>Both RPO and RTO</b></li></ol>
+<h4>Unit 4: Security and management</h4>
+<ol class="mcq"><li>★ A Logical Volume Manager helps in — <b>Both storage virtualization and efficient disk space management</b></li>
+<li>★ Best disaster recovery site — <b>Different country</b></li>
+<li>Incremental backup copies — <b>Data changed since the last backup</b></li>
+<li>Storage technology area with endless rules and regulations — <b>Data protection</b> (check)</li>
+<li>RBAC means — <b>Role based access control</b></li>
+<li>NOT a goal of the information security framework — <b>Scalability</b></li>
+<li>A data modification attack threatens — <b>Data integrity</b></li>
+<li>Limiting the devices that can attach to a particular switch port — <b>Port binding</b></li>
+<li>Network-level virtualization in a SAN runs its engine in the — <b>FC switch</b></li>
+<li>Physical volumes are — <b>Disks or disk partitions used to construct logical volumes</b></li>
+<li>Concatenation is — <b>Filling one physical volume completely before writing to the next</b></li>
+<li>Every file or directory has a unique — <b>Inode and pathname</b> (check)</li>
+<li>MTBF measures — <b>Reliability</b></li>
+<li>LVM is independent of device IDs because — <b>It stores volume management information on the disks to reconstruct volumes</b></li>
+<li>Journaling is preferred for — <b>Faster file system recovery</b></li>
+<li>Buffer cache helps to — <b>Improve read/write performance</b></li></ol>
+<h4>Unit 5: Cloud</h4>
+<ol class="mcq"><li>★ Cloud computing pools physical resources and presents them as a ___ resource — <b>Virtual</b></li>
+<li>___ computing: applications and services on a distributed network using virtualized resources — <b>Cloud</b></li>
+<li>Cloud concept related to pooling and sharing of resources — <b>Virtualization</b></li>
+<li>___ as a utility is a dream dating from the start of the computing industry — <b>Computing</b></li>
+<li>___ computing enables parallel computing and is best for large workloads — <b>Grid</b></li>
+<li>NOT a typical cloud service model — <b>Hardware as a Service</b></li>
+<li>Small and medium businesses prefer — <b>Public cloud</b></li>
+<li>Consumers restricted from changing their cloud service provider — <b>Vendor lock-in</b></li>
+<li>Essential concept related to cloud — <b>Abstraction</b></li>
+<li>___ has many characteristics of what is now called cloud computing — <b>Internet</b></li>
+<li>Wrong statement — <b>Amazon built a worldwide network of datacenters for its search engine</b> (check)</li>
+<li>Number of security boundary values in the Cloud Cube model — <b>2</b></li>
+<li>Length of a Logical Unit Number — <b>64 bit</b> (check)</li>
+<li>___ refers to the location and management of the cloud's infrastructure — <b>Deployment</b></li>
+<li>Correct statement — <b>A deployment model defines the purpose of the cloud and how it is located</b></li></ol>
+
+<h2>Last 5 minutes</h2>
+<table><tr><th>Remember</th><th></th></tr>
+<tr><td>IA</td><td>MTBF / (MTBF + MTTR) · four 9s = 52.6 min a year</td></tr>
+<tr><td>RPO / RTO</td><td>data loss allowed / time to recover</td></tr>
+<tr><td>FC layers</td><td>4 mapping · 3 not implemented · 2 framing · 1 encoding · 0 physical</td></tr>
+<tr><td>Security goals</td><td>confidentiality, integrity, availability, accountability</td></tr>
+<tr><td>Domains</td><td>application access · management access · backup/replication/archive</td></tr>
+<tr><td>BC life cycle</td><td>objectives → analyse → design → implement → test and maintain</td></tr>
+<tr><td>Data center</td><td>application, DBMS, server + OS, network, storage array</td></tr>
+<tr><td>Cloud</td><td>5 characteristics · IaaS, PaaS, SaaS · public, private, community, hybrid</td></tr></table>
+<p><b>In the hall:</b> finish Part A in 40 minutes · about 18 minutes per Part B answer · 35 minutes for Part C · draw the diagram first · add two lines applying the concept to the story in the question.</p>
+
+</main>
+</body>
+</html>

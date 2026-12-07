@@ -12,6 +12,9 @@ window.SEMPREP = window.SEMPREP || { guides: {} };
 
   S.builtinGuides = { "21CSC204J": "srm-21csc204j", "21CSC301T": "gen-21csc301t", "21MAB302T": "gen-discrete-mathematics", "21CSC302J": "gen-21csc302j", "21ECO101T": "gen-21eco101t", "21CSE359T": "gen-21cse359t" };
 
+  /* Hand-written last-minute notes, shown at the top of that guide. */
+  S.notes = { "gen-21cse359t": { page: "notes/ism-last-minute.html", pdf: "notes/ism-last-minute.pdf" } };
+
   const semesters = Array.from({ length: 8 }, (_, i) => i + 1);
 
   // Match names across the two sites ("Physics-Mechanics" = "Physics: Mechanics").

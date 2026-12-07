@@ -969,6 +969,13 @@
         <div class="crumbs"><a href="#/">Dashboard</a> / ${esc(g.code || "Custom")} · ${esc(g.tagline)}</div>
         <h1>${esc(g.name)}</h1>
         <p>${esc(g.summary)}</p>
+        ${S.notes?.[id] ? `<div class="callout star note-banner">
+          <h4>Last-minute note</h4>
+          <p>15-mark model answers, unit-wise answers with diagrams, and every past MCQ with its answer.</p>
+          <div class="row" style="margin-top:10px">
+            <a class="btn primary" href="${S.notes[id].page}">Read the note</a>
+            <a class="btn" href="${S.notes[id].pdf}" download>Download PDF</a>
+          </div></div>` : ""}
         ${isGen ? `<div class="callout ${paperBased ? "" : "star"} gen-banner">
           <h4>${paperBased ? `Generated from ${N} past paper${N > 1 ? "s" : ""}` : "Syllabus-based guide — estimated"}</h4>
           <p class="saved-note">${justSaved === id ? "✓ Saved to <a href=\"#/guides\">My Guides</a> automatically." : "Saved in <a href=\"#/guides\">My Guides</a>."} Opens offline, on this device.</p>
