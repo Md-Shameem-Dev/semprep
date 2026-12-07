@@ -15,7 +15,7 @@ window.SEMPREP.guides["gen-21cse359t"] = {
   "totalMarks": 75,
   "basis": "papers",
   "generated": {
-    "at": "2026-12-07T18:32:21.265Z",
+    "at": "2026-12-07T18:39:48.093Z",
     "model": "claude-sonnet-5-5 (papers read by hand)",
     "basis": "papers",
     "method": "counted",
@@ -1370,7 +1370,7 @@ window.SEMPREP.guides["gen-21cse359t"] = {
       "weight": "Very High",
       "topics": [
         {
-          "t": "Data categories: STRUCTURED (rows and columns in a DBMS: bank records), UNSTRUCTURED (about 80–90%: e-mail, images, video, documents), SEMI-STRUCTURED (XML, JSON, logs). Storage: databases on block storage (SAN/DAS); files on NAS; large unstructured and fixed content on object storage / CAS. Information = knowledge derived by processing data",
+          "t": "Data types (your notes give two): STRUCTURED (rows and columns in a rigid format, stored in a DBMS: bank records) and UNSTRUCTURED (cannot be stored in rows and columns, hard to query: e-mail, images, video, documents; most enterprise data). You may add semi-structured (XML, JSON, logs) as an extra. Storage: databases on block storage (SAN/DAS); files on NAS; large unstructured and fixed content on object storage / CAS. Information = knowledge derived by processing data",
           "tag": "3/4"
         },
         {
@@ -1409,11 +1409,11 @@ window.SEMPREP.guides["gen-21cse359t"] = {
           "tag": "4/4"
         },
         {
-          "t": "FC connectivity: point-to-point; arbitrated loop FC-AL (hubs, shared bandwidth, up to 127 nodes, cheap, one failure or new node disturbs the loop); switched fabric (dedicated bandwidth, scalable to millions of addresses, higher cost). Ports: N, F, E, G, NL, FL. WWN is 64-bit; FC address is 24-bit",
+          "t": "FC connectivity: point-to-point; arbitrated loop FC-AL (hubs, shared bandwidth, up to 126 ports, cheap, one failure or new node disturbs the loop); switched fabric (dedicated bandwidth, scalable to millions of addresses, higher cost). Ports: N, F, E, G, NL, FL. WWN is 64-bit; FC address is 24-bit",
           "tag": "4/4"
         },
         {
-          "t": "FC layers: FC-4 upper-layer mapping (SCSI → FC frames), FC-3 common services, FC-2 framing and flow control, FC-1 encoding, FC-0 physical. Zoning and LUN masking control who sees what",
+          "t": "FC layers: FC-4 upper-layer mapping (SCSI → FC frames), FC-3 not implemented, FC-2 framing, sequences, exchanges and flow control, FC-1 encoding, FC-0 physical. Zoning and LUN masking control who sees what",
           "tag": "4/4"
         },
         {
@@ -1430,7 +1430,7 @@ window.SEMPREP.guides["gen-21cse359t"] = {
         },
         {
           "t": "Unified storage: one array serving block (FC, iSCSI), file (NFS, CIFS) and object access. Object storage: data + metadata + object ID in a flat address space (node, internal network, disks). CAS: fixed content addressed by a hash; authenticity, integrity, single-instance storage, retention enforcement",
-          "tag": "May 2025"
+          "tag": "May 2025, May 2026"
         }
       ]
     },
@@ -1456,7 +1456,7 @@ window.SEMPREP.guides["gen-21cse359t"] = {
           "tag": "3/4"
         },
         {
-          "t": "BIA tasks: identify business areas and critical processes; map their applications, data and dependencies; estimate cost of failure; set maximum tolerable outage, RTO and RPO; fix minimum resources; choose recovery strategies by cost and priority. FAILURE ANALYSIS finds single points of failure and removes them with redundancy, multipathing, RAID and clustering",
+          "t": "BIA tasks (all 9, from your notes): (1) determine the business areas; (2) for each, identify the key processes critical to operation; (3) determine their applications, databases, hardware and software needs; (4) estimate the cost of failure for each; (5) calculate maximum tolerable outage and define RTO and RPO; (6) establish minimum resources required; (7) determine recovery strategies and their cost; (8) optimise backup and recovery strategy by business priority; (9) analyse current BC readiness and optimise future planning. FAILURE ANALYSIS: analyse physical and virtual components to find single points of failure and add fault tolerance (redundancy, multipathing, RAID, clustering)",
           "tag": "3/4"
         },
         {
@@ -1522,15 +1522,15 @@ window.SEMPREP.guides["gen-21cse359t"] = {
           "tag": "2/4"
         },
         {
-          "t": "LOGICAL NETWORK PERIMETER: isolates a set of cloud IT resources from other users, using a virtual firewall (filters traffic in and out) and a virtual network (VLAN / VPN). Draw: consumer → firewall → perimeter containing virtual servers and storage → firewall → provider network",
-          "tag": "4/4"
+          "t": "LOGICAL NETWORK PERIMETER: isolates a network environment from the rest of the network, drawn as a dashed boundary around related cloud resources. Purposes: keep out non-authorised users, non-users and other consumers; control bandwidth. Built with a VIRTUAL FIREWALL (filters traffic to and from the isolated network) and a VIRTUAL NETWORK (usually VLANs). Provider and consumer figure: TWO perimeters, one around the consumer's on-premise environment and one around the provider's cloud environment, connected by a VPN that encrypts the traffic",
+          "tag": "2/4"
         },
         {
-          "t": "CLOUD USAGE MONITOR: lightweight program that collects usage data. Types: monitoring agent (intercepts messages), resource agent (receives events from resource software), polling agent (asks resources at intervals). Compared with a physical server: elastic, metered, agent-based, no hardware to watch",
-          "tag": "4/4"
+          "t": "CLOUD USAGE MONITOR: lightweight, autonomous program that collects and processes IT resource usage data and sends it to a log database. MONITORING AGENT: event-driven intermediary on the communication path (network traffic, message metrics). RESOURCE AGENT: event-driven, gets events from resource software (start, suspend, resume, vertical scaling). POLLING AGENT: polls resources at intervals (uptime and downtime). Compared with a physical server: elastic, metered, agent-based",
+          "tag": "2/4"
         },
         {
-          "t": "Other mechanisms: virtual server, cloud storage device, resource replication, ready-made environment, cloud storage gateway (turns cloud APIs into iSCSI / NFS / CIFS). Adoption: suitability, cost, provider trust, SLA, security, vendor lock-in",
+          "t": "Other mechanisms: virtual server, cloud storage device, resource replication, ready-made environment. Cloud storage levels: files, blocks, datasets, objects; interfaces: network storage (SCSI, SMB/CIFS, NFS), object (REST over HTTP), database (SQL or NoSQL). Cloud storage gateway turns cloud APIs into iSCSI / NFS / CIFS. Adoption: suitability, cost, provider trust, SLA, security, vendor lock-in",
           "tag": "MCQ"
         },
         {
@@ -1658,7 +1658,7 @@ window.SEMPREP.guides["gen-21cse359t"] = {
         5,
         "8",
         90,
-        "In all 4 papers"
+        "A cloud mechanism in all 4 papers (perimeter twice, usage monitoring twice)"
       ],
       [
         "Hospital / SLA storage scenario",
@@ -1771,8 +1771,8 @@ window.SEMPREP.guides["gen-21cse359t"] = {
       "title": "SAN, IP SAN and NAS",
       "lines": [
         "SAN = block I/O over Fibre Channel;  NAS = file I/O over TCP/IP;  DAS = directly attached",
-        "FC-0 physical · FC-1 encode · FC-2 framing/flow control · FC-3 services · FC-4 SCSI mapping",
-        "WWN 64-bit;  FC address 24-bit;  FC-AL up to 127 nodes",
+        "FC-0 physical · FC-1 8b/10b encoding · FC-2 framing and flow control · FC-3 not implemented · FC-4 SCSI mapping",
+        "WWN 64-bit;  FC address 24-bit;  FC-AL up to 126 ports",
         "iSCSI = SCSI over TCP/IP (port 3260);  FCIP = FC over IP tunnel;  FCoE = FC over Ethernet"
       ]
     },
@@ -1801,7 +1801,7 @@ window.SEMPREP.guides["gen-21cse359t"] = {
       "Hospital scenario answer: elements, SLA challenges, data value over time, architecture",
       "FC SAN components, FC-AL vs switched fabric, FC layers",
       "Security domains and application / management access controls (draw the 3-domain figure)",
-      "Logical network perimeter diagram and cloud usage monitor types",
+      "Logical network perimeter (two perimeters joined by VPN) and the three usage monitor agents",
       "Data categories and where each is stored",
       "Backup architecture with the backup and restore steps",
       "BC planning life cycle, BIA tasks and failure analysis",

@@ -39,7 +39,7 @@ export const raw = {
   ],
   units: [
     { n: 1, title: "Introduction to Information Storage", weight: "Very High", topics: [
-      { topic: "Data categories: STRUCTURED (rows and columns in a DBMS: bank records), UNSTRUCTURED (about 80–90%: e-mail, images, video, documents), SEMI-STRUCTURED (XML, JSON, logs). Storage: databases on block storage (SAN/DAS); files on NAS; large unstructured and fixed content on object storage / CAS. Information = knowledge derived by processing data", tag: "3/4" },
+      { topic: "Data types (your notes give two): STRUCTURED (rows and columns in a rigid format, stored in a DBMS: bank records) and UNSTRUCTURED (cannot be stored in rows and columns, hard to query: e-mail, images, video, documents; most enterprise data). You may add semi-structured (XML, JSON, logs) as an extra. Storage: databases on block storage (SAN/DAS); files on NAS; large unstructured and fixed content on object storage / CAS. Information = knowledge derived by processing data", tag: "3/4" },
       { topic: "Evolution: DAS (server-centric) → RAID → NAS → SAN (FC) → IP SAN → object and cloud storage; the shift is from storage tied to one server to shared, networked, information-centric storage", tag: "2/4" },
       { topic: "Five core elements of a data center: APPLICATION (logic for computing), DBMS, SERVER and OS, NETWORK, STORAGE ARRAY. Key requirements: availability, security, scalability, performance, data integrity, capacity, manageability", tag: "2/4" },
       { topic: "Storage management challenges: exploding data, 24×7 availability, performance within the SLA, security and compliance (HIPAA for health), backup window, cost, complexity. Information value changes over time → information lifecycle management (move old data to cheaper tiers or archive)", tag: "3/4" },
@@ -49,19 +49,19 @@ export const raw = {
     ]},
     { n: 2, title: "SAN, IP SAN, NAS and CAS", weight: "Very High", topics: [
       { topic: "FC SAN components: host bus adapters, node ports, cables and connectors (multimode: short distance, modal dispersion; single-mode: long), interconnects (hubs, switches, directors), storage arrays, management software", tag: "4/4" },
-      { topic: "FC connectivity: point-to-point; arbitrated loop FC-AL (hubs, shared bandwidth, up to 127 nodes, cheap, one failure or new node disturbs the loop); switched fabric (dedicated bandwidth, scalable to millions of addresses, higher cost). Ports: N, F, E, G, NL, FL. WWN is 64-bit; FC address is 24-bit", tag: "4/4" },
-      { topic: "FC layers: FC-4 upper-layer mapping (SCSI → FC frames), FC-3 common services, FC-2 framing and flow control, FC-1 encoding, FC-0 physical. Zoning and LUN masking control who sees what", tag: "4/4" },
+      { topic: "FC connectivity: point-to-point; arbitrated loop FC-AL (hubs, shared bandwidth, up to 126 ports, cheap, one failure or new node disturbs the loop); switched fabric (dedicated bandwidth, scalable to millions of addresses, higher cost). Ports: N, F, E, G, NL, FL. WWN is 64-bit; FC address is 24-bit", tag: "4/4" },
+      { topic: "FC layers: FC-4 upper-layer mapping (SCSI → FC frames), FC-3 not implemented, FC-2 framing, sequences, exchanges and flow control, FC-1 encoding, FC-0 physical. Zoning and LUN masking control who sees what", tag: "4/4" },
       { topic: "IP SAN — iSCSI: SCSI over TCP/IP; initiator (NIC, TOE card or iSCSI HBA), target (array or gateway), IP network. Native (all IP) vs bridged (gateway: iSCSI target to the host, FC initiator to the array). Naming IQN / EUI, discovery by SendTargets or iSNS. FCIP tunnels FC frames over IP to join distant SANs", tag: "2/4" },
       { topic: "FCoE: FC frames directly over lossless Ethernet; converged network adapter (CNA) and FCoE switch; fewer cables and adapters", tag: "MCQ" },
       { topic: "NAS: dedicated file server (NAS head + storage) with an optimised OS, NFS (UNIX) and CIFS/SMB (Windows). I/O: client file request → NAS head turns it into block I/O → storage → file response. Benefits: cross-platform sharing, centralised storage, easy management, scalability, high availability, lower cost. A general purpose server runs many applications on a general OS", tag: "2/4" },
-      { topic: "Unified storage: one array serving block (FC, iSCSI), file (NFS, CIFS) and object access. Object storage: data + metadata + object ID in a flat address space (node, internal network, disks). CAS: fixed content addressed by a hash; authenticity, integrity, single-instance storage, retention enforcement", tag: "May 2025" }
+      { topic: "Unified storage: one array serving block (FC, iSCSI), file (NFS, CIFS) and object access. Object storage: data + metadata + object ID in a flat address space (node, internal network, disks). CAS: fixed content addressed by a hash; authenticity, integrity, single-instance storage, retention enforcement", tag: "May 2025, May 2026" }
     ]},
     { n: 3, title: "Electronic Information, Business Continuity and Backup", weight: "Very High", topics: [
       { topic: "Backup architecture: backup server (with catalog), backup clients, storage node, backup device. Backup: server starts the job → reads catalog → tells storage node to load media → clients send data to storage node and metadata to server → node writes to device → catalog updated. Restore: server looks up catalog → loads media → storage node reads and sends data to the client → catalog updated", tag: "3/4" },
       { topic: "Topologies: direct-attached, LAN-based, SAN-based (LAN-free), mixed; NDMP for NAS. Virtual machines: agent inside the guest, or image-level backup of VM snapshots through a proxy. Sensitive data: encrypt in flight and at rest, access control, off-site copy", tag: "3/4" },
       { topic: "Granularity: FULL (everything); INCREMENTAL (changes since the last backup of any type: fast backup, slow restore); CUMULATIVE / differential (changes since the last full: slower backup, restore needs only 2 sets). E-commerce: weekly full, daily cumulative, frequent log backups, driven by RPO and RTO", tag: "2/4" },
       { topic: "BC terms: disaster recovery, RPO (how much data can be lost), RTO (how fast to recover), hot / warm / cold site, single point of failure. BC planning life cycle: establish objectives → analyse (BIA, risk) → design and develop → implement → train, test, assess, maintain", tag: "3/4" },
-      { topic: "BIA tasks: identify business areas and critical processes; map their applications, data and dependencies; estimate cost of failure; set maximum tolerable outage, RTO and RPO; fix minimum resources; choose recovery strategies by cost and priority. FAILURE ANALYSIS finds single points of failure and removes them with redundancy, multipathing, RAID and clustering", tag: "3/4" },
+      { topic: "BIA tasks (all 9, from your notes): (1) determine the business areas; (2) for each, identify the key processes critical to operation; (3) determine their applications, databases, hardware and software needs; (4) estimate the cost of failure for each; (5) calculate maximum tolerable outage and define RTO and RPO; (6) establish minimum resources required; (7) determine recovery strategies and their cost; (8) optimise backup and recovery strategy by business priority; (9) analyse current BC readiness and optimise future planning. FAILURE ANALYSIS: analyse physical and virtual components to find single points of failure and add fault tolerance (redundancy, multipathing, RAID, clustering)", tag: "3/4" },
       { topic: "Availability: downtime costs productivity, revenue, financial performance and reputation. IA = MTBF / (MTBF + MTTR) = uptime / (uptime + downtime). Four nines = 99.99% = about 52.6 minutes of downtime a year", tag: "2/4" },
       { topic: "Electronically stored information: any digital data (e-mail, documents, databases, metadata) discoverable under the Federal Rules of Civil Procedure; Federal Rules of Evidence; data ownership and control; spoliation = destroying or altering evidence", tag: "MCQ" }
     ]},
@@ -78,9 +78,9 @@ export const raw = {
       { topic: "Characteristics (NIST): on-demand self-service, broad network access, resource pooling, rapid elasticity, measured service. Benefits: less capital cost, scalability, availability, access from anywhere, managed backups", tag: "2/4" },
       { topic: "Service models: IaaS (virtual machines, storage, network: Compute Engine, EC2), PaaS (runtime to build apps: App Engine), SaaS (ready application: Gmail, Docs). Control by the consumer falls from IaaS to SaaS", tag: "2/4" },
       { topic: "Deployment models: PUBLIC (shared, cheap, elastic; small businesses), PRIVATE (one organisation, most control), COMMUNITY (shared concern), HYBRID (private for sensitive data + public for peaks and non-sensitive work: the answer for an e-commerce with payment data)", tag: "2/4" },
-      { topic: "LOGICAL NETWORK PERIMETER: isolates a set of cloud IT resources from other users, using a virtual firewall (filters traffic in and out) and a virtual network (VLAN / VPN). Draw: consumer → firewall → perimeter containing virtual servers and storage → firewall → provider network", tag: "4/4" },
-      { topic: "CLOUD USAGE MONITOR: lightweight program that collects usage data. Types: monitoring agent (intercepts messages), resource agent (receives events from resource software), polling agent (asks resources at intervals). Compared with a physical server: elastic, metered, agent-based, no hardware to watch", tag: "4/4" },
-      { topic: "Other mechanisms: virtual server, cloud storage device, resource replication, ready-made environment, cloud storage gateway (turns cloud APIs into iSCSI / NFS / CIFS). Adoption: suitability, cost, provider trust, SLA, security, vendor lock-in", tag: "MCQ" },
+      { topic: "LOGICAL NETWORK PERIMETER: isolates a network environment from the rest of the network, drawn as a dashed boundary around related cloud resources. Purposes: keep out non-authorised users, non-users and other consumers; control bandwidth. Built with a VIRTUAL FIREWALL (filters traffic to and from the isolated network) and a VIRTUAL NETWORK (usually VLANs). Provider and consumer figure: TWO perimeters, one around the consumer's on-premise environment and one around the provider's cloud environment, connected by a VPN that encrypts the traffic", tag: "2/4" },
+      { topic: "CLOUD USAGE MONITOR: lightweight, autonomous program that collects and processes IT resource usage data and sends it to a log database. MONITORING AGENT: event-driven intermediary on the communication path (network traffic, message metrics). RESOURCE AGENT: event-driven, gets events from resource software (start, suspend, resume, vertical scaling). POLLING AGENT: polls resources at intervals (uptime and downtime). Compared with a physical server: elastic, metered, agent-based", tag: "2/4" },
+      { topic: "Other mechanisms: virtual server, cloud storage device, resource replication, ready-made environment. Cloud storage levels: files, blocks, datasets, objects; interfaces: network storage (SCSI, SMB/CIFS, NFS), object (REST over HTTP), database (SQL or NoSQL). Cloud storage gateway turns cloud APIs into iSCSI / NFS / CIFS. Adoption: suitability, cost, provider trust, SLA, security, vendor lock-in", tag: "MCQ" },
       { topic: "Open-source cloud tools: OpenStack (modular: Nova compute, Swift object, Cinder block), Eucalyptus (AWS-compatible private/hybrid), OpenNebula (simple data-center virtualization). Compare on architecture, APIs, storage support, ease of setup", tag: "2/4" }
     ]}
   ],
@@ -139,7 +139,7 @@ export const raw = {
   predictions: [
     { topic: "Fibre Channel SAN and topologies", unit: 2, type: "8", probability: 95, reason: "In all 4 papers" },
     { topic: "Security domains and access control", unit: 4, type: "8", probability: 95, reason: "In all 4 papers" },
-    { topic: "Logical network perimeter / usage monitor", unit: 5, type: "8", probability: 90, reason: "In all 4 papers" },
+    { topic: "Logical network perimeter / usage monitor", unit: 5, type: "8", probability: 90, reason: "A cloud mechanism in all 4 papers (perimeter twice, usage monitoring twice)" },
     { topic: "Hospital / SLA storage scenario", unit: 1, type: "15", probability: 85, reason: "Q26 in 3 of 4 papers, including the last two" },
     { topic: "BC planning, BIA and failure analysis", unit: 3, type: "8", probability: 85, reason: "Q23 option in the last three papers" },
     { topic: "Data categories and storage mechanisms", unit: 1, type: "8", probability: 80, reason: "3 of 4 papers" },
@@ -169,8 +169,8 @@ export const raw = {
     ]},
     { title: "SAN, IP SAN and NAS", lines: [
       "SAN = block I/O over Fibre Channel;  NAS = file I/O over TCP/IP;  DAS = directly attached",
-      "FC-0 physical · FC-1 encode · FC-2 framing/flow control · FC-3 services · FC-4 SCSI mapping",
-      "WWN 64-bit;  FC address 24-bit;  FC-AL up to 127 nodes",
+      "FC-0 physical · FC-1 8b/10b encoding · FC-2 framing and flow control · FC-3 not implemented · FC-4 SCSI mapping",
+      "WWN 64-bit;  FC address 24-bit;  FC-AL up to 126 ports",
       "iSCSI = SCSI over TCP/IP (port 3260);  FCIP = FC over IP tunnel;  FCoE = FC over Ethernet"
     ]},
     { title: "Backup and recovery", lines: [
@@ -192,7 +192,7 @@ export const raw = {
       "Hospital scenario answer: elements, SLA challenges, data value over time, architecture",
       "FC SAN components, FC-AL vs switched fabric, FC layers",
       "Security domains and application / management access controls (draw the 3-domain figure)",
-      "Logical network perimeter diagram and cloud usage monitor types",
+      "Logical network perimeter (two perimeters joined by VPN) and the three usage monitor agents",
       "Data categories and where each is stored",
       "Backup architecture with the backup and restore steps",
       "BC planning life cycle, BIA tasks and failure analysis",
