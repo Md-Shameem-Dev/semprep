@@ -73,6 +73,16 @@ const FAMILIES = {
     ["W12", "Visible light communication", ["N24#17", "N24#19", "N24#20", "C2#8", "C2#10"], "VLC uses LEDs (intensity modulation; OFDM in these papers); light does not pass through objects; an optical concentrator enlarges the receiving area."],
     ["W13", "Propagation and spectrum", ["N24#8", "N24#13", "N24#14", "N24#16", "N24#18", "J25#15", "N25#15"], "RF = radio part of the spectrum; infrared has the lowest frequency of IR, UV, X-ray, gamma; multipath = scattered copies along several paths; a signal distorts when its bandwidth exceeds the multipath channel bandwidth; satellite links are line of sight; channel sounding measures the radio channel."]
   ],
+  ism: [
+    ["M1", "SAN, NAS and DAS", ["M25#1", "M25#2", "M25#7", "M25#8", "J25#5", "J25#7", "M26#2", "M26#5", "M26#6", "M26#7"], "DAS is the most basic level and where the evolution began. SAN: block I/O over Fibre Channel, the data-center storage network, OS sees SCSI devices, costlier but faster. NAS: TCP/IP, shared file access. HBAs belong to SAN, not NAS."],
+    ["M2", "Fibre Channel, iSCSI and FCoE", ["J25#6", "J25#8", "N25#5", "N25#6", "N25#7", "N25#8", "M26#8", "M25#10", "M25#17", "M25#5"], "FC-4 maps SCSI into FC frames; FC-AL uses hubs; modal dispersion is a multimode-fiber effect; FCoE carries FC over Ethernet; an iSCSI gateway is not an FC target; SAS identifiers and LUNs are 64-bit."],
+    ["M3", "LVM and file systems", ["M25#14", "M25#15", "M25#16", "J25#3", "J25#14", "J25#15", "J25#16", "N25#1", "M26#13"], "LVM = storage virtualization + efficient space management; physical volumes are disks or partitions; concatenation fills one volume before the next; journaling speeds recovery; buffer cache speeds reads and writes."],
+    ["M4", "Data center and storage devices", ["M25#3", "M25#4", "M25#6", "J25#1", "J25#2", "N25#2", "N25#3", "N25#4", "M26#1", "M26#3", "M26#4"], "Application holds the computing logic; storage arrays are boxes of disks; tape for archives; SSD costs most per GB; RAID 0 is striping; de-duplication removes redundant data; provisioning assigns storage."],
+    ["M5", "Backup and granularity", ["M25#9", "M25#11", "M25#12", "N25#11", "N25#12", "M26#11", "M26#14"], "Incremental is the most space-efficient and copies changes since the last backup (slow to restore). Choose strategy by both RPO and RTO. BMR = bare metal recovery. Granularity = level of data selected."],
+    ["M6", "Business continuity, DR and availability", ["M25#13", "J25#9", "J25#10", "J25#11", "J25#12", "N25#10", "M26#9", "M26#10", "M26#12", "M26#15"], "Best DR site is in a different country; DR is part of BC; multipathing improves availability; MTBF measures reliability; downtime loses productivity, revenue and performance; MTBF 100,000 h with 30 min MTTR is about 2.6 min a year."],
+    ["M7", "Security and compliance", ["J25#4", "N25#9", "N25#13", "N25#14", "N25#15", "N25#16", "M26#16"], "Security goals: confidentiality, integrity, availability, accountability (not scalability). Modification attacks integrity. RBAC = role based access control. Port binding limits devices on a switch port. ESI = digital records usable in legal proceedings."],
+    ["M8", "Cloud basics and models", ["M25#18", "M25#19", "M25#20", "J25#17", "J25#18", "J25#19", "J25#20", "N25#17", "N25#18", "N25#19", "N25#20", "M26#17", "M26#18", "M26#19", "M26#20"], "Cloud abstracts and virtualizes pooled resources; the deployment model says where and how the cloud runs; Cloud Cube has 2 boundary values; small businesses use public cloud; grid computing suits large parallel work; vendor lock-in; computing as a utility."]
+  ],
   fla: [
     ["H1", "Halting states of a TM", ["J25b#16", "N24#16", "J25#15"], "Halting states are accept and reject."],
     ["H2", "L and its complement both RE", ["J24#17", "J25#19", "M26#17"], "If L and L̄ are recursively enumerable then L is recursive."],
@@ -95,6 +105,11 @@ const FAMILIES = {
 };
 // The topic chip on each question = syllabus unit
 const UNIT_RULES = {
+  ism: [[5, /cloud|deployment|service model|grid|vendor|virtual resource|\bas a utility|pooling|azure|amazon/i],
+        [4, /rbac|security|attack|switch port|regulation|compliance|adherence|data protection|rules/i],
+        [3, /backup|disaster|\bdr\b|downtime|continuity|mtbf|bmr|electronically|recovery|incremental|multipath|\brpo\b|journaling/i],
+        [2, /\bsan\b|\bnas\b|iscsi|fibre|\bfc\b|fcoe|sas port|sas inherited|modal|block i\/o|network-level|targets|scsi/i],
+        [1, /./]],
   srwc: [[5, /optical|fibre|fiber|vcsel|laser|photodiode|wdm|vlc|concentrator|uroof|ook/i],
          [4, /millimet|60 ghz|wpan|magnet|uwb|ism|absorption|channel sounding|oxygen/i],
          [3, /receiver|superheterodyne|intermediate|if stage|oscillator|transmitter|saw|selectivity|demodulation|rf amplifier|fm amplifier|fir/i],
@@ -116,7 +131,7 @@ const UNIT_RULES = {
         [2, /grammar|cfg|cnf|greibach|parse|ambiguous|derivation|yield|production|context|chomsky|type [0-3]|nullable|null production|\bcfl\b/i],
         [1, /./]]
 };
-const UNIT_NAMES = { srwc: ["Short-range standards", "Antennas, modulation, coding", "RF transmitters and receivers", "Millimetre wave and WPAN", "Optical and radio over fibre"], cn: ["Introduction to networks", "Addressing", "Routing", "Medium access control", "Transport and application"], dm: ["Sets, relations, functions", "Counting and number theory", "Logic and proof", "Groups and coding", "Graphs"], fla: ["Finite automata and regex", "Grammars", "Pushdown automata", "Turing machines", "Complexity and decidability"] };
+const UNIT_NAMES = { ism: ["Storage basics", "SAN, IP SAN, NAS", "Business continuity and backup", "Security and management", "Cloud"], srwc: ["Short-range standards", "Antennas, modulation, coding", "RF transmitters and receivers", "Millimetre wave and WPAN", "Optical and radio over fibre"], cn: ["Introduction to networks", "Addressing", "Routing", "Medium access control", "Transport and application"], dm: ["Sets, relations, functions", "Counting and number theory", "Logic and proof", "Groups and coding", "Graphs"], fla: ["Finite automata and regex", "Grammars", "Pushdown automata", "Turing machines", "Complexity and decidability"] };
 // questions to leave out of the quiz (answer not readable from the scan, or the scan's figure is needed)
 const SKIP = { dm: ["M24#18"], fla: ["J25#2", "J25#5", "J25#7", "N23#4", "N23#8", "N23#14"] };
 const DM_LOW = ["M26#11", "M26#15", "M25#11", "M25#20", "J24#11", "J25#11"];
@@ -131,7 +146,7 @@ function load(subj) {
     for (const [n, q, o, a] of d.q) {
       const id = `${s}#${n}`;
       let opts = OPTION_FIX[`${subj}|${id}`] || o.split("|");
-      out.push({ paper: d.paper, s, n, id, q, opts, a, low: (d.low || []).includes(n) || (subj === "dm" && DM_LOW.includes(id)), qb: d.qb ? 1 : 0, unitForced: d.unit || 0, note: (d.notes || {})[String(n)] || "" });
+      out.push({ paper: d.paper, s, n, id, q, opts, a, low: (d.low || []).includes(n) || (subj === "dm" && DM_LOW.includes(id)), qb: d.qb ? 1 : 0, unitForced: d.unit || (d.fourPerUnit ? Math.ceil(n / 4) : 0), note: (d.notes || {})[String(n)] || "" });
     }
   }
   return out;
@@ -183,3 +198,4 @@ build("dm", "gen-discrete-mathematics.js", "gen-discrete-mathematics");
 build("fla", "gen-21csc301t.js", "gen-21csc301t");
 build("cn", "gen-21csc302j.js", "gen-21csc302j");
 build("srwc", "gen-21eco101t.js", "gen-21eco101t");
+build("ism", "gen-21cse359t.js", "gen-21cse359t");
